@@ -1,0 +1,415 @@
+Mar  4 00:00:03 sftp1 sshd[811]: Server listening on 0.0.0.0 port 22.
+Mar  4 00:17:00 sftp1 CRON[2362]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 00:17:01 sftp1 CRON[2362]: pam_unix(cron:session): session closed for user root
+Mar  4 00:47:00 sftp1 CRON[2986]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 00:47:01 sftp1 CRON[2986]: pam_unix(cron:session): session closed for user root
+Mar  4 01:17:00 sftp1 CRON[3619]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 01:17:01 sftp1 CRON[3619]: pam_unix(cron:session): session closed for user root
+Mar  4 01:47:00 sftp1 CRON[4251]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 01:47:01 sftp1 CRON[4251]: pam_unix(cron:session): session closed for user root
+Mar  4 02:17:00 sftp1 CRON[4878]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 02:17:01 sftp1 CRON[4878]: pam_unix(cron:session): session closed for user root
+Mar  4 02:47:00 sftp1 CRON[5510]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 02:47:01 sftp1 CRON[5510]: pam_unix(cron:session): session closed for user root
+Mar  4 03:17:00 sftp1 CRON[6141]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 03:17:01 sftp1 CRON[6141]: pam_unix(cron:session): session closed for user root
+Mar  4 03:47:00 sftp1 CRON[6771]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 03:47:01 sftp1 CRON[6771]: pam_unix(cron:session): session closed for user root
+Mar  4 04:17:00 sftp1 CRON[7401]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 04:17:01 sftp1 CRON[7401]: pam_unix(cron:session): session closed for user root
+Mar  4 04:35:24 sftp1 sshd[7786]: Connection closed by 192.0.2.94 port 58246
+Mar  4 04:47:00 sftp1 CRON[8030]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 04:47:01 sftp1 CRON[8030]: pam_unix(cron:session): session closed for user root
+Mar  4 05:17:00 sftp1 CRON[8658]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 05:17:01 sftp1 CRON[8658]: pam_unix(cron:session): session closed for user root
+Mar  4 05:47:00 sftp1 CRON[9291]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 05:47:01 sftp1 CRON[9291]: pam_unix(cron:session): session closed for user root
+Mar  4 06:14:05 sftp1 sshd[9857]: Connection closed by 192.0.2.131 port 50881
+Mar  4 06:16:18 sftp1 sshd[9903]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.223  user=sftpclient
+Mar  4 06:16:20 sftp1 sshd[9903]: Failed password for sftpclient from 198.51.100.223 port 38595 ssh2
+Mar  4 06:16:21 sftp1 sshd[9903]: Connection closed by authenticating user sftpclient 198.51.100.223 port 38595 [preauth]
+Mar  4 06:16:30 sftp1 sshd[9910]: Accepted password for sftpclient from 198.51.100.223 port 45441 ssh2
+Mar  4 06:16:30 sftp1 sshd[9910]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 06:16:30 sftp1 systemd-logind[702]: New session 115 of user sftpclient.
+Mar  4 06:17:00 sftp1 CRON[9919]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 06:17:01 sftp1 CRON[9919]: pam_unix(cron:session): session closed for user root
+Mar  4 06:43:28 sftp1 sshd[10474]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.55  user=sftpclient
+Mar  4 06:43:30 sftp1 sshd[10474]: Failed password for sftpclient from 203.0.113.55 port 58179 ssh2
+Mar  4 06:43:31 sftp1 sshd[10474]: Connection closed by authenticating user sftpclient 203.0.113.55 port 58179 [preauth]
+Mar  4 06:43:49 sftp1 sshd[10481]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.55  user=sftpclient
+Mar  4 06:43:51 sftp1 sshd[10481]: Failed password for sftpclient from 203.0.113.55 port 52295 ssh2
+Mar  4 06:43:52 sftp1 sshd[10481]: Connection closed by authenticating user sftpclient 203.0.113.55 port 52295 [preauth]
+Mar  4 06:44:10 sftp1 sshd[10489]: Accepted password for sftpclient from 203.0.113.55 port 37248 ssh2
+Mar  4 06:44:10 sftp1 sshd[10489]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 06:44:10 sftp1 systemd-logind[702]: New session 116 of user sftpclient.
+Mar  4 06:47:00 sftp1 CRON[10547]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 06:47:01 sftp1 CRON[10547]: pam_unix(cron:session): session closed for user root
+Mar  4 06:50:37 sftp1 sshd[10627]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.48  user=sftpclient
+Mar  4 06:50:39 sftp1 sshd[10627]: Failed password for sftpclient from 203.0.113.48 port 53687 ssh2
+Mar  4 06:50:40 sftp1 sshd[10627]: Connection closed by authenticating user sftpclient 203.0.113.48 port 53687 [preauth]
+Mar  4 06:50:46 sftp1 sshd[10626]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.48  user=sftpclient
+Mar  4 06:50:48 sftp1 sshd[10626]: Failed password for sftpclient from 203.0.113.48 port 44492 ssh2
+Mar  4 06:50:49 sftp1 sshd[10626]: Connection closed by authenticating user sftpclient 203.0.113.48 port 44492 [preauth]
+Mar  4 06:51:11 sftp1 sshd[10636]: Accepted password for sftpclient from 203.0.113.48 port 36650 ssh2
+Mar  4 06:51:11 sftp1 sshd[10636]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 06:51:11 sftp1 systemd-logind[702]: New session 106 of user sftpclient.
+Mar  4 07:11:30 sftp1 sshd[11062]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.23  user=sftpclient
+Mar  4 07:11:32 sftp1 sshd[11062]: Failed password for sftpclient from 198.51.100.23 port 50750 ssh2
+Mar  4 07:11:33 sftp1 sshd[11062]: Connection closed by authenticating user sftpclient 198.51.100.23 port 50750 [preauth]
+Mar  4 07:11:39 sftp1 sshd[11067]: Accepted password for sftpclient from 198.51.100.23 port 54335 ssh2
+Mar  4 07:11:39 sftp1 sshd[11067]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 07:11:39 sftp1 systemd-logind[702]: New session 105 of user sftpclient.
+Mar  4 07:17:00 sftp1 CRON[11182]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 07:17:01 sftp1 CRON[11182]: pam_unix(cron:session): session closed for user root
+Mar  4 07:38:14 sftp1 sshd[9910]: Received disconnect from 198.51.100.223 port 45441:11: disconnected by user
+Mar  4 07:38:14 sftp1 sshd[9910]: Disconnected from user sftpclient 198.51.100.223 port 45441
+Mar  4 07:38:14 sftp1 sshd[9910]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 07:38:14 sftp1 systemd-logind[702]: Removed session 115.
+Mar  4 07:44:40 sftp1 sshd[10636]: Received disconnect from 203.0.113.48 port 36650:11: disconnected by user
+Mar  4 07:44:40 sftp1 sshd[10636]: Disconnected from user sftpclient 203.0.113.48 port 36650
+Mar  4 07:44:40 sftp1 sshd[10636]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 07:44:40 sftp1 systemd-logind[702]: Removed session 106.
+Mar  4 07:47:00 sftp1 CRON[11808]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 07:47:01 sftp1 CRON[11808]: pam_unix(cron:session): session closed for user root
+Mar  4 08:09:24 sftp1 sshd[10489]: Received disconnect from 203.0.113.55 port 37248:11: disconnected by user
+Mar  4 08:09:24 sftp1 sshd[10489]: Disconnected from user sftpclient 203.0.113.55 port 37248
+Mar  4 08:09:24 sftp1 sshd[10489]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 08:09:24 sftp1 systemd-logind[702]: Removed session 116.
+Mar  4 08:17:00 sftp1 CRON[12442]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 08:17:01 sftp1 CRON[12442]: pam_unix(cron:session): session closed for user root
+Mar  4 08:33:51 sftp1 sshd[11067]: Received disconnect from 198.51.100.23 port 54335:11: disconnected by user
+Mar  4 08:33:51 sftp1 sshd[11067]: Disconnected from user sftpclient 198.51.100.23 port 54335
+Mar  4 08:33:51 sftp1 sshd[11067]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 08:33:51 sftp1 systemd-logind[702]: Removed session 105.
+Mar  4 08:47:00 sftp1 CRON[13071]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 08:47:01 sftp1 CRON[13071]: pam_unix(cron:session): session closed for user root
+Mar  4 08:48:58 sftp1 sshd[13113]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.84  user=sftpclient
+Mar  4 08:49:00 sftp1 sshd[13113]: Failed password for sftpclient from 198.51.100.84 port 58337 ssh2
+Mar  4 08:49:01 sftp1 sshd[13113]: Connection closed by authenticating user sftpclient 198.51.100.84 port 58337 [preauth]
+Mar  4 08:49:23 sftp1 sshd[13119]: Accepted password for sftpclient from 198.51.100.84 port 59025 ssh2
+Mar  4 08:49:23 sftp1 sshd[13119]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 08:49:23 sftp1 systemd-logind[702]: New session 125 of user sftpclient.
+Mar  4 09:00:09 sftp1 sudo:    felix : TTY=pts/0 ; PWD=/home/felix ; USER=root ; COMMAND=/usr/bin/tail /var/log/syslog
+Mar  4 09:00:09 sftp1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by felix(uid=1000)
+Mar  4 09:00:11 sftp1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  4 09:17:00 sftp1 CRON[13699]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 09:17:01 sftp1 CRON[13699]: pam_unix(cron:session): session closed for user root
+Mar  4 09:45:09 sftp1 sshd[14288]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.37  user=sftpclient
+Mar  4 09:45:11 sftp1 sshd[14288]: Failed password for sftpclient from 198.51.100.37 port 49021 ssh2
+Mar  4 09:45:12 sftp1 sshd[14288]: Connection closed by authenticating user sftpclient 198.51.100.37 port 49021 [preauth]
+Mar  4 09:45:27 sftp1 sshd[14299]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.37  user=sftpclient
+Mar  4 09:45:29 sftp1 sshd[14299]: Failed password for sftpclient from 198.51.100.37 port 46489 ssh2
+Mar  4 09:45:30 sftp1 sshd[14299]: Connection closed by authenticating user sftpclient 198.51.100.37 port 46489 [preauth]
+Mar  4 09:45:45 sftp1 sshd[14304]: Accepted password for sftpclient from 198.51.100.37 port 42574 ssh2
+Mar  4 09:45:45 sftp1 sshd[14304]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 09:45:45 sftp1 systemd-logind[702]: New session 101 of user sftpclient.
+Mar  4 09:47:00 sftp1 CRON[14329]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 09:47:01 sftp1 CRON[14329]: pam_unix(cron:session): session closed for user root
+Mar  4 09:48:26 sftp1 sudo:    hugo : TTY=pts/2 ; PWD=/home/hugo ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx
+Mar  4 09:48:26 sftp1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by hugo(uid=1000)
+Mar  4 09:48:28 sftp1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  4 09:50:57 sftp1 sudo:    jomar : TTY=pts/3 ; PWD=/home/jomar ; USER=root ; COMMAND=/usr/bin/apt update
+Mar  4 09:50:57 sftp1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by jomar(uid=1000)
+Mar  4 09:50:59 sftp1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  4 09:58:17 sftp1 sshd[13119]: Received disconnect from 198.51.100.84 port 59025:11: disconnected by user
+Mar  4 09:58:17 sftp1 sshd[13119]: Disconnected from user sftpclient 198.51.100.84 port 59025
+Mar  4 09:58:17 sftp1 sshd[13119]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 09:58:17 sftp1 systemd-logind[702]: Removed session 125.
+Mar  4 10:13:10 sftp1 sshd[14304]: Received disconnect from 198.51.100.37 port 42574:11: disconnected by user
+Mar  4 10:13:10 sftp1 sshd[14304]: Disconnected from user sftpclient 198.51.100.37 port 42574
+Mar  4 10:13:10 sftp1 sshd[14304]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 10:13:10 sftp1 systemd-logind[702]: Removed session 101.
+Mar  4 10:17:00 sftp1 CRON[14959]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 10:17:01 sftp1 CRON[14959]: pam_unix(cron:session): session closed for user root
+Mar  4 10:30:52 sftp1 sshd[15250]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.186  user=sftpclient
+Mar  4 10:30:54 sftp1 sshd[15250]: Failed password for sftpclient from 203.0.113.186 port 46188 ssh2
+Mar  4 10:30:55 sftp1 sshd[15250]: Connection closed by authenticating user sftpclient 203.0.113.186 port 46188 [preauth]
+Mar  4 10:31:09 sftp1 sshd[15259]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.186  user=sftpclient
+Mar  4 10:31:11 sftp1 sshd[15259]: Failed password for sftpclient from 203.0.113.186 port 39871 ssh2
+Mar  4 10:31:12 sftp1 sshd[15259]: Connection closed by authenticating user sftpclient 203.0.113.186 port 39871 [preauth]
+Mar  4 10:31:28 sftp1 sshd[15260]: Accepted password for sftpclient from 203.0.113.186 port 44589 ssh2
+Mar  4 10:31:28 sftp1 sshd[15260]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 10:31:28 sftp1 systemd-logind[702]: New session 118 of user sftpclient.
+Mar  4 10:47:00 sftp1 CRON[15592]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 10:47:01 sftp1 CRON[15592]: pam_unix(cron:session): session closed for user root
+Mar  4 10:48:06 sftp1 sshd[15260]: Received disconnect from 203.0.113.186 port 44589:11: disconnected by user
+Mar  4 10:48:06 sftp1 sshd[15260]: Disconnected from user sftpclient 203.0.113.186 port 44589
+Mar  4 10:48:06 sftp1 sshd[15260]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 10:48:06 sftp1 systemd-logind[702]: Removed session 118.
+Mar  4 11:17:00 sftp1 CRON[16218]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 11:17:01 sftp1 CRON[16218]: pam_unix(cron:session): session closed for user root
+Mar  4 11:19:46 sftp1 sshd[16277]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.82  user=sftpclient
+Mar  4 11:19:48 sftp1 sshd[16277]: Failed password for sftpclient from 203.0.113.82 port 45753 ssh2
+Mar  4 11:19:49 sftp1 sshd[16277]: Connection closed by authenticating user sftpclient 203.0.113.82 port 45753 [preauth]
+Mar  4 11:19:53 sftp1 sshd[16280]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.82  user=sftpclient
+Mar  4 11:19:55 sftp1 sshd[16280]: Failed password for sftpclient from 203.0.113.82 port 56045 ssh2
+Mar  4 11:19:56 sftp1 sshd[16280]: Connection closed by authenticating user sftpclient 203.0.113.82 port 56045 [preauth]
+Mar  4 11:20:07 sftp1 sshd[16284]: Accepted password for sftpclient from 203.0.113.82 port 60440 ssh2
+Mar  4 11:20:07 sftp1 sshd[16284]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 11:20:07 sftp1 systemd-logind[702]: New session 126 of user sftpclient.
+Mar  4 11:35:15 sftp1 sshd[16284]: Received disconnect from 203.0.113.82 port 60440:11: disconnected by user
+Mar  4 11:35:15 sftp1 sshd[16284]: Disconnected from user sftpclient 203.0.113.82 port 60440
+Mar  4 11:35:15 sftp1 sshd[16284]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 11:35:15 sftp1 systemd-logind[702]: Removed session 126.
+Mar  4 11:47:00 sftp1 CRON[16850]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 11:47:01 sftp1 CRON[16850]: pam_unix(cron:session): session closed for user root
+Mar  4 12:07:27 sftp1 sshd[17278]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.182  user=sftpclient
+Mar  4 12:07:29 sftp1 sshd[17278]: Failed password for sftpclient from 203.0.113.182 port 58439 ssh2
+Mar  4 12:07:30 sftp1 sshd[17278]: Connection closed by authenticating user sftpclient 203.0.113.182 port 58439 [preauth]
+Mar  4 12:07:47 sftp1 sshd[17283]: Accepted password for sftpclient from 203.0.113.182 port 53472 ssh2
+Mar  4 12:07:47 sftp1 sshd[17283]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 12:07:47 sftp1 systemd-logind[702]: New session 108 of user sftpclient.
+Mar  4 12:17:00 sftp1 CRON[17478]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 12:17:01 sftp1 CRON[17478]: pam_unix(cron:session): session closed for user root
+Mar  4 12:27:49 sftp1 sshd[17709]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.168  user=sftpclient
+Mar  4 12:27:51 sftp1 sshd[17709]: Failed password for sftpclient from 203.0.113.168 port 43866 ssh2
+Mar  4 12:27:52 sftp1 sshd[17709]: Connection closed by authenticating user sftpclient 203.0.113.168 port 43866 [preauth]
+Mar  4 12:28:06 sftp1 sshd[17715]: Accepted password for sftpclient from 203.0.113.168 port 59125 ssh2
+Mar  4 12:28:06 sftp1 sshd[17715]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 12:28:06 sftp1 systemd-logind[702]: New session 122 of user sftpclient.
+Mar  4 12:33:42 sftp1 sshd[17831]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.110  user=sftpclient
+Mar  4 12:33:44 sftp1 sshd[17831]: Failed password for sftpclient from 198.51.100.110 port 35533 ssh2
+Mar  4 12:33:45 sftp1 sshd[17831]: Connection closed by authenticating user sftpclient 198.51.100.110 port 35533 [preauth]
+Mar  4 12:34:07 sftp1 sshd[17836]: Accepted password for sftpclient from 198.51.100.110 port 40620 ssh2
+Mar  4 12:34:07 sftp1 sshd[17836]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 12:34:07 sftp1 systemd-logind[702]: New session 119 of user sftpclient.
+Mar  4 12:45:56 sftp1 sshd[18090]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.240  user=sftpclient
+Mar  4 12:45:58 sftp1 sshd[18090]: Failed password for sftpclient from 203.0.113.240 port 33945 ssh2
+Mar  4 12:45:59 sftp1 sshd[18090]: Connection closed by authenticating user sftpclient 203.0.113.240 port 33945 [preauth]
+Mar  4 12:46:06 sftp1 sshd[18089]: Accepted password for sftpclient from 203.0.113.240 port 44512 ssh2
+Mar  4 12:46:06 sftp1 sshd[18089]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 12:46:06 sftp1 systemd-logind[702]: New session 102 of user sftpclient.
+Mar  4 12:47:00 sftp1 CRON[18109]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 12:47:01 sftp1 CRON[18109]: pam_unix(cron:session): session closed for user root
+Mar  4 12:53:20 sftp1 sshd[18240]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.201  user=sftpclient
+Mar  4 12:53:22 sftp1 sshd[18240]: Failed password for sftpclient from 198.51.100.201 port 59761 ssh2
+Mar  4 12:53:23 sftp1 sshd[18240]: Connection closed by authenticating user sftpclient 198.51.100.201 port 59761 [preauth]
+Mar  4 12:53:38 sftp1 sshd[18249]: Accepted password for sftpclient from 198.51.100.201 port 57027 ssh2
+Mar  4 12:53:38 sftp1 sshd[18249]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 12:53:38 sftp1 systemd-logind[702]: New session 103 of user sftpclient.
+Mar  4 12:56:06 sftp1 sshd[17715]: Received disconnect from 203.0.113.168 port 59125:11: disconnected by user
+Mar  4 12:56:06 sftp1 sshd[17715]: Disconnected from user sftpclient 203.0.113.168 port 59125
+Mar  4 12:56:06 sftp1 sshd[17715]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 12:56:06 sftp1 systemd-logind[702]: Removed session 122.
+Mar  4 13:17:00 sftp1 CRON[18740]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 13:17:01 sftp1 CRON[18740]: pam_unix(cron:session): session closed for user root
+Mar  4 13:17:14 sftp1 sshd[18744]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.164  user=sftpclient
+Mar  4 13:17:16 sftp1 sshd[18744]: Failed password for sftpclient from 198.51.100.164 port 53090 ssh2
+Mar  4 13:17:17 sftp1 sshd[18744]: Connection closed by authenticating user sftpclient 198.51.100.164 port 53090 [preauth]
+Mar  4 13:17:24 sftp1 sshd[18745]: Accepted password for sftpclient from 198.51.100.164 port 42683 ssh2
+Mar  4 13:17:24 sftp1 sshd[18745]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 13:17:24 sftp1 systemd-logind[702]: New session 123 of user sftpclient.
+Mar  4 13:23:28 sftp1 sshd[18089]: Received disconnect from 203.0.113.240 port 44512:11: disconnected by user
+Mar  4 13:23:28 sftp1 sshd[18089]: Disconnected from user sftpclient 203.0.113.240 port 44512
+Mar  4 13:23:28 sftp1 sshd[18089]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 13:23:28 sftp1 systemd-logind[702]: Removed session 102.
+Mar  4 13:30:50 sftp1 sshd[17283]: Received disconnect from 203.0.113.182 port 53472:11: disconnected by user
+Mar  4 13:30:50 sftp1 sshd[17283]: Disconnected from user sftpclient 203.0.113.182 port 53472
+Mar  4 13:30:50 sftp1 sshd[17283]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 13:30:50 sftp1 systemd-logind[702]: Removed session 108.
+Mar  4 13:36:03 sftp1 sshd[18745]: Received disconnect from 198.51.100.164 port 42683:11: disconnected by user
+Mar  4 13:36:03 sftp1 sshd[18745]: Disconnected from user sftpclient 198.51.100.164 port 42683
+Mar  4 13:36:03 sftp1 sshd[18745]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 13:36:03 sftp1 systemd-logind[702]: Removed session 123.
+Mar  4 13:46:37 sftp1 sshd[18249]: Received disconnect from 198.51.100.201 port 57027:11: disconnected by user
+Mar  4 13:46:37 sftp1 sshd[18249]: Disconnected from user sftpclient 198.51.100.201 port 57027
+Mar  4 13:46:37 sftp1 sshd[18249]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 13:46:37 sftp1 systemd-logind[702]: Removed session 103.
+Mar  4 13:47:00 sftp1 CRON[19370]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 13:47:01 sftp1 CRON[19370]: pam_unix(cron:session): session closed for user root
+Mar  4 14:00:19 sftp1 sshd[17836]: Received disconnect from 198.51.100.110 port 40620:11: disconnected by user
+Mar  4 14:00:19 sftp1 sshd[17836]: Disconnected from user sftpclient 198.51.100.110 port 40620
+Mar  4 14:00:19 sftp1 sshd[17836]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 14:00:19 sftp1 systemd-logind[702]: Removed session 119.
+Mar  4 14:17:00 sftp1 CRON[20002]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 14:17:01 sftp1 CRON[20002]: pam_unix(cron:session): session closed for user root
+Mar  4 14:17:23 sftp1 sshd[20006]: Connection closed by 192.0.2.20 port 52994
+Mar  4 14:18:40 sftp1 sshd[20032]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.217  user=sftpclient
+Mar  4 14:18:42 sftp1 sshd[20032]: Failed password for sftpclient from 203.0.113.217 port 41713 ssh2
+Mar  4 14:18:43 sftp1 sshd[20032]: Connection closed by authenticating user sftpclient 203.0.113.217 port 41713 [preauth]
+Mar  4 14:18:48 sftp1 sshd[20036]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.217  user=sftpclient
+Mar  4 14:18:50 sftp1 sshd[20036]: Failed password for sftpclient from 203.0.113.217 port 39550 ssh2
+Mar  4 14:18:51 sftp1 sshd[20036]: Connection closed by authenticating user sftpclient 203.0.113.217 port 39550 [preauth]
+Mar  4 14:19:10 sftp1 sshd[20046]: Accepted password for sftpclient from 203.0.113.217 port 52989 ssh2
+Mar  4 14:19:10 sftp1 sshd[20046]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 14:19:10 sftp1 systemd-logind[702]: New session 120 of user sftpclient.
+Mar  4 14:31:00 sftp1 sudo:    marco : TTY=pts/0 ; PWD=/home/marco ; USER=root ; COMMAND=/usr/bin/apt update
+Mar  4 14:31:00 sftp1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by marco(uid=1000)
+Mar  4 14:31:02 sftp1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  4 14:35:29 sftp1 sshd[20386]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.206  user=sftpclient
+Mar  4 14:35:31 sftp1 sshd[20386]: Failed password for sftpclient from 203.0.113.206 port 52706 ssh2
+Mar  4 14:35:32 sftp1 sshd[20386]: Connection closed by authenticating user sftpclient 203.0.113.206 port 52706 [preauth]
+Mar  4 14:35:40 sftp1 sshd[20389]: Accepted password for sftpclient from 203.0.113.206 port 42587 ssh2
+Mar  4 14:35:40 sftp1 sshd[20389]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 14:35:40 sftp1 systemd-logind[702]: New session 124 of user sftpclient.
+Mar  4 14:47:00 sftp1 CRON[20631]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 14:47:01 sftp1 CRON[20631]: pam_unix(cron:session): session closed for user root
+Mar  4 14:47:37 sftp1 sudo:    alice : TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/apt update
+Mar  4 14:47:37 sftp1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by alice(uid=1000)
+Mar  4 14:47:39 sftp1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  4 15:17:00 sftp1 CRON[21257]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 15:17:01 sftp1 CRON[21257]: pam_unix(cron:session): session closed for user root
+Mar  4 15:22:33 sftp1 sshd[20046]: Received disconnect from 203.0.113.217 port 52989:11: disconnected by user
+Mar  4 15:22:33 sftp1 sshd[20046]: Disconnected from user sftpclient 203.0.113.217 port 52989
+Mar  4 15:22:33 sftp1 sshd[20046]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 15:22:33 sftp1 systemd-logind[702]: Removed session 120.
+Mar  4 15:24:48 sftp1 sshd[21426]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.233  user=sftpclient
+Mar  4 15:24:50 sftp1 sshd[21426]: Failed password for sftpclient from 198.51.100.233 port 39819 ssh2
+Mar  4 15:24:51 sftp1 sshd[21426]: Connection closed by authenticating user sftpclient 198.51.100.233 port 39819 [preauth]
+Mar  4 15:25:01 sftp1 sshd[21429]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.233  user=sftpclient
+Mar  4 15:25:03 sftp1 sshd[21429]: Failed password for sftpclient from 198.51.100.233 port 36170 ssh2
+Mar  4 15:25:04 sftp1 sshd[21429]: Connection closed by authenticating user sftpclient 198.51.100.233 port 36170 [preauth]
+Mar  4 15:25:26 sftp1 sshd[21437]: Accepted password for sftpclient from 198.51.100.233 port 42948 ssh2
+Mar  4 15:25:26 sftp1 sshd[21437]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 15:25:26 sftp1 systemd-logind[702]: New session 121 of user sftpclient.
+Mar  4 15:34:44 sftp1 sshd[21630]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.202  user=sftpclient
+Mar  4 15:34:46 sftp1 sshd[21630]: Failed password for sftpclient from 198.51.100.202 port 35448 ssh2
+Mar  4 15:34:47 sftp1 sshd[21630]: Connection closed by authenticating user sftpclient 198.51.100.202 port 35448 [preauth]
+Mar  4 15:34:55 sftp1 sshd[21635]: Accepted password for sftpclient from 198.51.100.202 port 55327 ssh2
+Mar  4 15:34:55 sftp1 sshd[21635]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 15:34:55 sftp1 systemd-logind[702]: New session 109 of user sftpclient.
+Mar  4 15:36:41 sftp1 sshd[20389]: Received disconnect from 203.0.113.206 port 42587:11: disconnected by user
+Mar  4 15:36:41 sftp1 sshd[20389]: Disconnected from user sftpclient 203.0.113.206 port 42587
+Mar  4 15:36:41 sftp1 sshd[20389]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 15:36:41 sftp1 systemd-logind[702]: Removed session 124.
+Mar  4 15:40:41 sftp1 sshd[21758]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.241  user=sftpclient
+Mar  4 15:40:43 sftp1 sshd[21758]: Failed password for sftpclient from 198.51.100.241 port 43882 ssh2
+Mar  4 15:40:44 sftp1 sshd[21758]: Connection closed by authenticating user sftpclient 198.51.100.241 port 43882 [preauth]
+Mar  4 15:40:53 sftp1 sshd[21764]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.241  user=sftpclient
+Mar  4 15:40:55 sftp1 sshd[21764]: Failed password for sftpclient from 198.51.100.241 port 33981 ssh2
+Mar  4 15:40:56 sftp1 sshd[21764]: Connection closed by authenticating user sftpclient 198.51.100.241 port 33981 [preauth]
+Mar  4 15:41:19 sftp1 sshd[21771]: Accepted password for sftpclient from 198.51.100.241 port 57028 ssh2
+Mar  4 15:41:19 sftp1 sshd[21771]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 15:41:19 sftp1 systemd-logind[702]: New session 117 of user sftpclient.
+Mar  4 15:47:00 sftp1 CRON[21891]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 15:47:01 sftp1 CRON[21891]: pam_unix(cron:session): session closed for user root
+Mar  4 15:49:20 sftp1 sshd[21940]: Connection closed by 192.0.2.57 port 40286
+Mar  4 15:54:53 sftp1 sshd[21437]: Received disconnect from 198.51.100.233 port 42948:11: disconnected by user
+Mar  4 15:54:53 sftp1 sshd[21437]: Disconnected from user sftpclient 198.51.100.233 port 42948
+Mar  4 15:54:53 sftp1 sshd[21437]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 15:54:53 sftp1 systemd-logind[702]: Removed session 121.
+Mar  4 16:17:00 sftp1 CRON[22522]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 16:17:01 sftp1 CRON[22522]: pam_unix(cron:session): session closed for user root
+Mar  4 16:19:06 sftp1 sudo:    liza : TTY=pts/3 ; PWD=/home/liza ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx
+Mar  4 16:19:06 sftp1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by liza(uid=1000)
+Mar  4 16:19:08 sftp1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  4 16:40:10 sftp1 sshd[21771]: Received disconnect from 198.51.100.241 port 57028:11: disconnected by user
+Mar  4 16:40:10 sftp1 sshd[21771]: Disconnected from user sftpclient 198.51.100.241 port 57028
+Mar  4 16:40:10 sftp1 sshd[21771]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 16:40:10 sftp1 systemd-logind[702]: Removed session 117.
+Mar  4 16:43:29 sftp1 sudo:    paolo : TTY=pts/0 ; PWD=/home/paolo ; USER=root ; COMMAND=/usr/bin/journalctl -u nginx
+Mar  4 16:43:29 sftp1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by paolo(uid=1000)
+Mar  4 16:43:31 sftp1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  4 16:47:00 sftp1 CRON[23148]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 16:47:01 sftp1 CRON[23148]: pam_unix(cron:session): session closed for user root
+Mar  4 17:04:00 sftp1 sshd[21635]: Received disconnect from 198.51.100.202 port 55327:11: disconnected by user
+Mar  4 17:04:00 sftp1 sshd[21635]: Disconnected from user sftpclient 198.51.100.202 port 55327
+Mar  4 17:04:00 sftp1 sshd[21635]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 17:04:00 sftp1 systemd-logind[702]: Removed session 109.
+Mar  4 17:17:00 sftp1 CRON[23780]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 17:17:01 sftp1 CRON[23780]: pam_unix(cron:session): session closed for user root
+Mar  4 17:47:00 sftp1 CRON[24408]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 17:47:01 sftp1 CRON[24408]: pam_unix(cron:session): session closed for user root
+Mar  4 17:53:04 sftp1 sudo:    oscar : TTY=pts/3 ; PWD=/home/oscar ; USER=root ; COMMAND=/usr/bin/tail /var/log/syslog
+Mar  4 17:53:04 sftp1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by oscar(uid=1000)
+Mar  4 17:53:06 sftp1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  4 18:17:00 sftp1 CRON[25041]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 18:17:01 sftp1 CRON[25041]: pam_unix(cron:session): session closed for user root
+Mar  4 18:23:51 sftp1 sshd[25184]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.185  user=sftpclient
+Mar  4 18:23:53 sftp1 sshd[25184]: Failed password for sftpclient from 198.51.100.185 port 36402 ssh2
+Mar  4 18:23:54 sftp1 sshd[25184]: Connection closed by authenticating user sftpclient 198.51.100.185 port 36402 [preauth]
+Mar  4 18:24:01 sftp1 sshd[25187]: Accepted password for sftpclient from 198.51.100.185 port 46937 ssh2
+Mar  4 18:24:01 sftp1 sshd[25187]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 18:24:01 sftp1 systemd-logind[702]: New session 111 of user sftpclient.
+Mar  4 18:47:00 sftp1 CRON[25669]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 18:47:01 sftp1 CRON[25669]: pam_unix(cron:session): session closed for user root
+Mar  4 19:05:33 sftp1 sshd[26061]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.89  user=sftpclient
+Mar  4 19:05:35 sftp1 sshd[26061]: Failed password for sftpclient from 198.51.100.89 port 39327 ssh2
+Mar  4 19:05:36 sftp1 sshd[26061]: Connection closed by authenticating user sftpclient 198.51.100.89 port 39327 [preauth]
+Mar  4 19:05:50 sftp1 sshd[26068]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.89  user=sftpclient
+Mar  4 19:05:52 sftp1 sshd[26068]: Failed password for sftpclient from 198.51.100.89 port 46700 ssh2
+Mar  4 19:05:53 sftp1 sshd[26068]: Connection closed by authenticating user sftpclient 198.51.100.89 port 46700 [preauth]
+Mar  4 19:06:13 sftp1 sshd[26075]: Accepted password for sftpclient from 198.51.100.89 port 48811 ssh2
+Mar  4 19:06:13 sftp1 sshd[26075]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 19:06:13 sftp1 systemd-logind[702]: New session 113 of user sftpclient.
+Mar  4 19:17:00 sftp1 CRON[26301]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 19:17:01 sftp1 CRON[26301]: pam_unix(cron:session): session closed for user root
+Mar  4 19:28:37 sftp1 sshd[25187]: Received disconnect from 198.51.100.185 port 46937:11: disconnected by user
+Mar  4 19:28:37 sftp1 sshd[25187]: Disconnected from user sftpclient 198.51.100.185 port 46937
+Mar  4 19:28:37 sftp1 sshd[25187]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 19:28:37 sftp1 systemd-logind[702]: Removed session 111.
+Mar  4 19:43:49 sftp1 sshd[26075]: Received disconnect from 198.51.100.89 port 48811:11: disconnected by user
+Mar  4 19:43:49 sftp1 sshd[26075]: Disconnected from user sftpclient 198.51.100.89 port 48811
+Mar  4 19:43:49 sftp1 sshd[26075]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 19:43:49 sftp1 systemd-logind[702]: Removed session 113.
+Mar  4 19:46:39 sftp1 sshd[26924]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=198.51.100.62  user=sftpclient
+Mar  4 19:46:41 sftp1 sshd[26924]: Failed password for sftpclient from 198.51.100.62 port 50479 ssh2
+Mar  4 19:46:42 sftp1 sshd[26924]: Connection closed by authenticating user sftpclient 198.51.100.62 port 50479 [preauth]
+Mar  4 19:46:56 sftp1 sshd[26925]: Accepted password for sftpclient from 198.51.100.62 port 39739 ssh2
+Mar  4 19:46:56 sftp1 sshd[26925]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 19:46:56 sftp1 systemd-logind[702]: New session 107 of user sftpclient.
+Mar  4 19:47:00 sftp1 CRON[26931]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 19:47:01 sftp1 CRON[26931]: pam_unix(cron:session): session closed for user root
+Mar  4 19:50:12 sftp1 sshd[26997]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.181  user=sftpclient
+Mar  4 19:50:14 sftp1 sshd[26997]: Failed password for sftpclient from 203.0.113.181 port 44824 ssh2
+Mar  4 19:50:15 sftp1 sshd[26997]: Connection closed by authenticating user sftpclient 203.0.113.181 port 44824 [preauth]
+Mar  4 19:50:23 sftp1 sshd[27003]: Accepted password for sftpclient from 203.0.113.181 port 45446 ssh2
+Mar  4 19:50:23 sftp1 sshd[27003]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 19:50:23 sftp1 systemd-logind[702]: New session 104 of user sftpclient.
+Mar  4 20:17:00 sftp1 CRON[27561]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 20:17:01 sftp1 CRON[27561]: pam_unix(cron:session): session closed for user root
+Mar  4 20:17:12 sftp1 sshd[27563]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.22  user=sftpclient
+Mar  4 20:17:14 sftp1 sshd[27563]: Failed password for sftpclient from 203.0.113.22 port 55001 ssh2
+Mar  4 20:17:15 sftp1 sshd[27563]: Connection closed by authenticating user sftpclient 203.0.113.22 port 55001 [preauth]
+Mar  4 20:17:31 sftp1 sshd[27568]: Accepted password for sftpclient from 203.0.113.22 port 41114 ssh2
+Mar  4 20:17:31 sftp1 sshd[27568]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 20:17:31 sftp1 systemd-logind[702]: New session 110 of user sftpclient.
+Mar  4 20:29:52 sftp1 sshd[27003]: Received disconnect from 203.0.113.181 port 45446:11: disconnected by user
+Mar  4 20:29:52 sftp1 sshd[27003]: Disconnected from user sftpclient 203.0.113.181 port 45446
+Mar  4 20:29:52 sftp1 sshd[27003]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 20:29:52 sftp1 systemd-logind[702]: Removed session 104.
+Mar  4 20:42:30 sftp1 sshd[26925]: Received disconnect from 198.51.100.62 port 39739:11: disconnected by user
+Mar  4 20:42:30 sftp1 sshd[26925]: Disconnected from user sftpclient 198.51.100.62 port 39739
+Mar  4 20:42:30 sftp1 sshd[26925]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 20:42:30 sftp1 systemd-logind[702]: Removed session 107.
+Mar  4 20:47:00 sftp1 CRON[28187]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 20:47:01 sftp1 CRON[28187]: pam_unix(cron:session): session closed for user root
+Mar  4 21:15:18 sftp1 sshd[28784]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.198  user=sftpclient
+Mar  4 21:15:20 sftp1 sshd[28784]: Failed password for sftpclient from 203.0.113.198 port 38218 ssh2
+Mar  4 21:15:21 sftp1 sshd[28784]: Connection closed by authenticating user sftpclient 203.0.113.198 port 38218 [preauth]
+Mar  4 21:15:34 sftp1 sshd[28789]: Accepted password for sftpclient from 203.0.113.198 port 45715 ssh2
+Mar  4 21:15:34 sftp1 sshd[28789]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 21:15:34 sftp1 systemd-logind[702]: New session 114 of user sftpclient.
+Mar  4 21:17:00 sftp1 CRON[28818]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 21:17:01 sftp1 CRON[28818]: pam_unix(cron:session): session closed for user root
+Mar  4 21:25:17 sftp1 sshd[28789]: Received disconnect from 203.0.113.198 port 45715:11: disconnected by user
+Mar  4 21:25:17 sftp1 sshd[28789]: Disconnected from user sftpclient 203.0.113.198 port 45715
+Mar  4 21:25:17 sftp1 sshd[28789]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 21:25:17 sftp1 systemd-logind[702]: Removed session 114.
+Mar  4 21:35:17 sftp1 sshd[29204]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.199  user=sftpclient
+Mar  4 21:35:19 sftp1 sshd[29204]: Failed password for sftpclient from 203.0.113.199 port 38355 ssh2
+Mar  4 21:35:20 sftp1 sshd[29204]: Connection closed by authenticating user sftpclient 203.0.113.199 port 38355 [preauth]
+Mar  4 21:35:28 sftp1 sshd[29210]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=203.0.113.199  user=sftpclient
+Mar  4 21:35:30 sftp1 sshd[29210]: Failed password for sftpclient from 203.0.113.199 port 36333 ssh2
+Mar  4 21:35:31 sftp1 sshd[29210]: Connection closed by authenticating user sftpclient 203.0.113.199 port 36333 [preauth]
+Mar  4 21:35:41 sftp1 sshd[29213]: Accepted password for sftpclient from 203.0.113.199 port 51754 ssh2
+Mar  4 21:35:41 sftp1 sshd[29213]: pam_unix(sshd:session): session opened for user sftpclient(uid=1020) by (uid=0)
+Mar  4 21:35:41 sftp1 systemd-logind[702]: New session 112 of user sftpclient.
+Mar  4 21:42:04 sftp1 sshd[27568]: Received disconnect from 203.0.113.22 port 41114:11: disconnected by user
+Mar  4 21:42:04 sftp1 sshd[27568]: Disconnected from user sftpclient 203.0.113.22 port 41114
+Mar  4 21:42:04 sftp1 sshd[27568]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 21:42:04 sftp1 systemd-logind[702]: Removed session 110.
+Mar  4 21:44:45 sftp1 sshd[29213]: Received disconnect from 203.0.113.199 port 51754:11: disconnected by user
+Mar  4 21:44:45 sftp1 sshd[29213]: Disconnected from user sftpclient 203.0.113.199 port 51754
+Mar  4 21:44:45 sftp1 sshd[29213]: pam_unix(sshd:session): session closed for user sftpclient
+Mar  4 21:44:45 sftp1 systemd-logind[702]: Removed session 112.
+Mar  4 21:47:00 sftp1 CRON[29449]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 21:47:01 sftp1 CRON[29449]: pam_unix(cron:session): session closed for user root
+Mar  4 22:17:00 sftp1 CRON[30079]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 22:17:01 sftp1 CRON[30079]: pam_unix(cron:session): session closed for user root
+Mar  4 22:47:00 sftp1 CRON[30707]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 22:47:01 sftp1 CRON[30707]: pam_unix(cron:session): session closed for user root
+Mar  4 23:17:00 sftp1 CRON[31339]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 23:17:01 sftp1 CRON[31339]: pam_unix(cron:session): session closed for user root
+Mar  4 23:47:00 sftp1 CRON[31968]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  4 23:47:01 sftp1 CRON[31968]: pam_unix(cron:session): session closed for user root

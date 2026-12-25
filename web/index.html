@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Albularyo reads SSH logs, flags brute-force logins, and names the creature behind them.">
+<title>Albularyo | SSH log analyzer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=JetBrains+Mono:wght@400;500;700;800&amp;display=swap">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/config.js"></script>
+<script defer src="data/demo.js"></script>
+<script defer src="js/schema.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-key" viewBox="0 0 24 24"><path d="M3 8h8v8H3zM11 12h10v5M16 12v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M5 3h14v10l-7 8-7-8zM10 7h4v4h-4z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM12 7v6h5"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><path d="M6 6h12v12H6zM10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-json" viewBox="0 0 24 24"><path d="M9 3H5v7l-2 2 2 2v7h4M15 3h4v7l2 2-2 2v7h-4"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 17v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 12l4 4 7-8"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><path class="solid" d="M12 1.5a10.5 10.5 0 0 0-3.3 20.5c.5.1.7-.2.7-.5v-2c-2.9.6-3.5-1.2-3.5-1.2-.5-1.2-1.2-1.6-1.2-1.6-1-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.5 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.4.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 2v2.8c0 .3.2.6.7.5A10.5 10.5 0 0 0 12 1.500z"/></symbol>
+</svg>
+
+<a class="skip" href="#scanner">Skip to diagnosis</a>
+
+<div class="frame">
+  <header class="nav">
+    <a class="brand" href="#top" id="top"><span aria-hidden="true">&lt;/&gt;</span> Albularyo</a>
+    <nav aria-label="Main">
+      <a href="#scanner">Scanner</a>
+      <a href="#bestiary">Bestiary</a>
+      <a href="#metrics">Metrics</a>
+      <a href="#docs">Docs</a>
+    </nav>
+    <button type="button" class="nav-load" id="load-btn">Load report <span aria-hidden="true">&rarr;</span></button>
+    <input type="file" id="file-input" accept=".json,application/json" aria-label="Albularyo report JSON file" hidden>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy paper">
+        <p class="pill">C11 log analyzer</p>
+        <h1 id="hero-title"><span class="sr">Albularyo</span><span aria-hidden="true">Albu</span><span aria-hidden="true">laryo</span></h1>
+        <p class="tagline">Reads your SSH logs, finds the IPs hammering your logins, and names the creature at the door. The technical explanation sits right beside it.</p>
+        <div class="row">
+          <button type="button" class="btn lime" id="demo-btn">Run demo <span aria-hidden="true">&#8599;</span></button>
+          <a class="btn" href="#metrics">View metrics <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <div class="links">
+          <span class="links-label" id="links-label">Project</span>
+          <ul aria-labelledby="links-label">
+            <li><a data-repo="" href="#docs"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg>GitHub</a></li>
+            <li><a data-repo="/blob/main/docs/json-schema.md" href="#docs"><svg class="ico" aria-hidden="true"><use href="#i-json"/></svg>Schema</a></li>
+            <li><a data-repo="/tree/main/samples" href="#docs"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg>Samples</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="art-wrap">
+          <div class="art-frame"><img src="assets/kapre.svg" width="600" height="600" alt="Kapre, a hairy giant with glowing eyes, smoking a cigar on a balete branch above a small house"></div>
+          <figure class="snippet">
+            <figcaption><span id="snip-source">No report loaded</span><span>Evidence</span></figcaption>
+            <ol id="snip-lines"></ol>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip" aria-labelledby="strip-label">
+      <h2 id="strip-label">Detections <span aria-hidden="true">&rarr;</span></h2>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg>Failed logins</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>IP tracking</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>Time window</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-chip"/></svg>C11 engine</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-json"/></svg>JSON export</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg>SSH logs</li>
+      </ul>
+    </section>
+
+    <div class="split">
+      <section class="scanner" id="scanner" tabindex="-1" aria-labelledby="scanner-title">
+        <div class="sec-head">
+          <h2 id="scanner-title">Featured diagnosis</h2>
+          <div class="arrows" id="arrows">
+            <span class="pos" id="pos"></span>
+            <button type="button" id="prev" aria-label="Previous flagged IP"><span aria-hidden="true">&lt;</span></button>
+            <button type="button" id="next" aria-label="Next flagged IP"><span aria-hidden="true">&gt;</span></button>
+          </div>
+        </div>
+        <p class="loaded"><b id="src-kind">Nothing loaded</b> <span id="src-name"></span></p>
+        <dl class="sumline" id="sumline"></dl>
+        <div class="error" id="error" role="alert" tabindex="-1" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+          <div><strong id="error-title"></strong><p id="error-text"></p></div>
+          <button type="button" class="btn small" id="error-close">Dismiss</button>
+        </div>
+        <p class="sr" role="status" aria-atomic="true" id="live"></p>
+
+        <article class="card finding" id="finding" aria-labelledby="f-name" hidden>
+          <div class="f-top">
+            <div class="f-visual">
+              <div class="f-pic"><img id="f-img" src="assets/kapre.svg" width="600" height="600" alt=""></div>
+              <span class="sev" id="f-badge"></span>
+              <p class="f-ip" id="f-ip"></p>
+            </div>
+            <div class="f-lore">
+              <p class="label pink">Folklore diagnosis</p>
+              <h3 id="f-name" tabindex="-1"></h3>
+              <p class="epithet" id="f-epithet"></p>
+              <p class="warning" id="f-warning"></p>
+            </div>
+          </div>
+          <div class="f-tech">
+            <p class="label violet">Technical explanation</p>
+            <h4 id="f-attack"></h4>
+            <p id="f-explain"></p>
+            <dl class="tags" id="f-tags"></dl>
+            <div class="breach" id="f-breach" hidden>
+              <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+              <p><strong>Possible compromise.</strong> <span id="f-breach-text"></span></p>
+            </div>
+            <div class="f-cols">
+              <div>
+                <h5>Activity</h5>
+                <dl class="facts" id="f-facts"></dl>
+                <h5 id="f-users-title"></h5>
+                <ul class="users" id="f-users"></ul>
+                <button type="button" class="more" id="f-users-more" hidden></button>
+              </div>
+              <div>
+                <h5>What to do</h5>
+                <ul class="todo" id="f-todo"></ul>
+              </div>
+            </div>
+            <div class="f-foot">
+              <button type="button" class="btn violet" id="logs-btn">View logs <span aria-hidden="true">&rarr;</span></button>
+              <div class="dots" id="dots" role="group" aria-label="Choose a flagged IP"></div>
+            </div>
+          </div>
+        </article>
+
+        <div class="card clean" id="clean" hidden>
+          <svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>
+          <h3>No Kapre here</h3>
+          <p id="clean-text"></p>
+          <p class="note">This is not proof of a clean log. Attacks spread over many IPs, or slower than the time window, are outside what v1 detects.</p>
+        </div>
+
+        <div class="card clean blank" id="blank">
+          <h3>No report loaded</h3>
+          <p>Load a <code>report.json</code>, drop one anywhere on this page, or run <code>make demo</code> to build the demo data.</p>
+          <noscript><p>This page needs JavaScript to read reports.</p></noscript>
+        </div>
+      </section>
+
+      <section class="metrics" id="metrics" tabindex="-1" aria-labelledby="metrics-title">
+        <h2 id="metrics-title">Metrics</h2>
+        <p class="m-note">From the labeled synthetic benchmark, not the log you loaded.</p>
+        <div class="m-cards" id="m-cards"></div>
+        <dl class="ratios" id="m-ratios"></dl>
+        <button type="button" class="btn full" id="report-btn">View full report <span aria-hidden="true">&rarr;</span></button>
+      </section>
+    </div>
+
+    <section class="bestiary paper" id="bestiary" tabindex="-1" aria-labelledby="bestiary-title">
+      <div class="b-head">
+        <h2 id="bestiary-title">Bestiary</h2>
+        <p>One creature per attack. Only the Kapre is detected in v1. The rest are planned.</p>
+      </div>
+      <ul class="beasts">
+        <li class="on">
+          <div class="b-pic"><img src="assets/kapre.svg" width="600" height="600" alt=""></div>
+          <div><span class="chip lime">Detected in v1</span><h3>Kapre</h3><p>SSH brute force</p><p class="why">Sits outside your home and will not leave.</p></div>
+        </li>
+        <li>
+          <div class="b-pic b-lime"><img src="assets/tikbalang.svg" width="200" height="200" alt=""></div>
+          <div><span class="chip hatch"><span>Planned</span></span><h3>Tikbalang</h3><p>Suspicious redirects</p><p class="why">Leads travelers off the right path.</p></div>
+        </li>
+        <li>
+          <div class="b-pic b-violet"><img src="assets/tiyanak.svg" width="200" height="200" alt=""></div>
+          <div><span class="chip hatch"><span>Planned</span></span><h3>Tiyanak</h3><p>Trojans</p><p class="why">Looks harmless until you pick it up.</p></div>
+        </li>
+        <li>
+          <div class="b-pic b-white"><img src="assets/aswang.svg" width="200" height="200" alt=""></div>
+          <div><span class="chip hatch"><span>Planned</span></span><h3>Aswang</h3><p>Compromised accounts</p><p class="why">A neighbor by day, something else by night.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="bottom">
+      <section class="timeline" aria-labelledby="tl-title">
+        <h2 id="tl-title"><span>Timeline <span aria-hidden="true">&rarr;</span></span></h2>
+        <div class="tl-body">
+          <p class="tl-note" id="tl-note"></p>
+          <div class="tl-scroll" id="tl-scroll"><ol id="tl-list"></ol></div>
+        </div>
+      </section>
+      <section class="cta" id="docs" tabindex="-1" aria-labelledby="cta-title">
+        <svg class="burst" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 4l10 20 17-15 2 23 22-7-7 22 23 2-15 17 20 10-20 10 15 17-23 2 7 22-22-7-2 23-17-15-10 20-10-20-17 15-2-23-22 7 7-22-23-2 15-17L-12 76l20-10L-7 49l23-2-7-22 22 7 2-23 17 15z" transform="translate(7 2) scale(.9)"/></svg>
+        <h2 id="cta-title">Ready to hunt?</h2>
+        <p>Build it, then point it at a log.</p>
+        <pre tabindex="0" aria-label="Commands"><code>make
+./albularyo --json report.json /var/log/auth.log</code></pre>
+        <a class="btn" data-repo="/blob/main/docs/cli.md" href="#docs">Open CLI docs <span aria-hidden="true">&rarr;</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top"><span aria-hidden="true">&lt;/&gt;</span> Albularyo</a>
+    <p>&copy; 2026 Albularyo contributors. MIT License.</p>
+    <a class="gh" data-repo="" href="#docs" aria-label="Albularyo on GitHub"><svg class="ico" aria-hidden="true"><use href="#i-git"/></svg></a>
+  </footer>
+</div>
+
+<dialog id="logs-dlg" aria-labelledby="logs-title">
+  <div class="dlg-head"><h2 id="logs-title">Evidence</h2><button type="button" class="btn small" data-close>Close</button></div>
+  <div class="dlg-body">
+    <p id="logs-note"></p>
+    <ol class="loglines" id="logs-lines"></ol>
+  </div>
+</dialog>
+
+<dialog id="report-dlg" aria-labelledby="report-title">
+  <div class="dlg-head"><h2 id="report-title">Full report</h2><button type="button" class="btn small" data-close>Close</button></div>
+  <div class="dlg-body" id="report-body"></div>
+</dialog>
+
+<div class="drop" id="drop" aria-hidden="true" hidden><p>Drop report.json</p></div>
+</body>
+</html>

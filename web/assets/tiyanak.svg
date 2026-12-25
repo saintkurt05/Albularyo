@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Tiyanak, a fanged infant">
+<g stroke-linejoin="miter" stroke-linecap="butt">
+<path d="M46 206Q40 150 100 146Q160 150 154 206Z" fill="#FAFAFA" stroke="#000" stroke-width="6"/>
+<path d="M52 174L146 192M66 156L152 172" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M44 84L6 58L22 108L46 116ZM156 84L194 58L178 108L154 116Z" fill="#FF78A5" stroke="#000" stroke-width="6"/>
+<path d="M100 22Q160 22 164 88Q164 156 100 160Q36 156 36 88Q40 22 100 22Z" fill="#FF78A5" stroke="#000" stroke-width="6"/>
+<path d="M88 24Q92 4 112 8Q104 14 110 26" fill="none" stroke="#000" stroke-width="6"/>
+<path d="M52 78L92 92Q92 114 72 114Q54 110 52 78ZM148 78L108 92Q108 114 128 114Q146 110 148 78Z" fill="#000" stroke="#000" stroke-width="4"/>
+<path d="M64 92h14v12h-14zM122 92h14v12h-14z" fill="#F4FF4A"/>
+<path d="M62 126Q100 118 138 126Q130 152 100 152Q70 152 62 126Z" fill="#000" stroke="#000" stroke-width="5"/>
+<path d="M72 126l8 16l8 -18zM112 124l8 18l8 -16zM92 150l8 -12l8 12z" fill="#FAFAFA"/>
+</g>
+</svg>

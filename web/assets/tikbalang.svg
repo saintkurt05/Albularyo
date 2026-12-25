@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Tikbalang, a horse-headed trickster">
+<g stroke-linejoin="miter" stroke-linecap="butt">
+<path d="M34 206L46 164Q62 142 98 140L150 144Q180 152 188 206Z" fill="#8A5A3C" stroke="#000" stroke-width="6"/>
+<path d="M78 28L92 44L108 18L116 42L140 30L138 56L162 58L150 78L172 90L156 106L174 124L154 134L164 156L112 160L96 60Z" fill="#000" stroke="#000" stroke-width="4"/>
+<path d="M84 52L76 18L104 42Q132 54 134 92Q136 128 122 160L78 162Q82 140 76 124Q58 138 38 136Q18 132 20 112Q24 98 42 86Q56 60 84 52Z" fill="#8A5A3C" stroke="#000" stroke-width="6"/>
+<path d="M20 112Q24 98 42 88L62 110Q58 134 38 136Q18 132 20 112Z" fill="#FF78A5" stroke="#000" stroke-width="5"/>
+<path d="M32 106h9v9h-9z" fill="#000"/>
+<path d="M30 126L58 122" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M66 66L92 74L82 88L66 82Z" fill="#F4FF4A" stroke="#000" stroke-width="5"/>
+<path d="M74 73h8v9h-8z" fill="#000"/>
+<path d="M104 78L122 96M104 104L120 120" fill="none" stroke="#000" stroke-width="5"/>
+</g>
+</svg>

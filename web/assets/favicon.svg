@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Albularyo">
+<g stroke-linejoin="miter" stroke-linecap="butt">
+<path d="M2 2H62V62H2Z" fill="#B4F03C" stroke="#000" stroke-width="4"/>
+<path d="M10 54V24L16 26L18 14L26 18L32 8L38 18L46 14L48 26L54 24V54Z" fill="#2C1F55" stroke="#000" stroke-width="3"/>
+<path d="M16 30H48V48H16Z" fill="#FF78A5" stroke="#000" stroke-width="3"/><path d="M18 31L31 35V41H20ZM46 31L33 35V41H44Z" fill="#000"/><path d="M23 35h5v5h-5zM36 35h5v5h-5z" fill="#F4FF4A"/>
+</g>
+</svg>

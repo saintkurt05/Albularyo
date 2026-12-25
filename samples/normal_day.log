@@ -1,0 +1,417 @@
+Mar  2 00:00:03 web1 sshd[811]: Server listening on 0.0.0.0 port 22.
+Mar  2 00:05:12 web1 sshd[2111]: Accepted publickey for deploy from 192.168.1.10 port 37619 ssh2: ED25519 SHA256:J3080e3AHmK3tUxVLbP1AkkiApUjzUyTU1USeiL6Sj4
+Mar  2 00:05:12 web1 sshd[2111]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 00:05:12 web1 systemd-logind[702]: New session 116 of user deploy.
+Mar  2 00:05:21 web1 sshd[2111]: Received disconnect from 192.168.1.10 port 37619:11: disconnected by user
+Mar  2 00:05:21 web1 sshd[2111]: Disconnected from user deploy 192.168.1.10 port 37619
+Mar  2 00:05:21 web1 sshd[2111]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 00:05:21 web1 systemd-logind[702]: Removed session 116.
+Mar  2 00:17:00 web1 CRON[2362]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 00:17:01 web1 CRON[2362]: pam_unix(cron:session): session closed for user root
+Mar  2 00:47:00 web1 CRON[2987]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 00:47:01 web1 CRON[2987]: pam_unix(cron:session): session closed for user root
+Mar  2 01:05:12 web1 sshd[3374]: Accepted publickey for deploy from 192.168.1.10 port 49053 ssh2: ED25519 SHA256:9aH9hX219g7f2qnvQfoQZ5UxToqZ48maJAyrUH48ZTZ
+Mar  2 01:05:12 web1 sshd[3374]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 01:05:12 web1 systemd-logind[702]: New session 117 of user deploy.
+Mar  2 01:05:21 web1 sshd[3374]: Received disconnect from 192.168.1.10 port 49053:11: disconnected by user
+Mar  2 01:05:21 web1 sshd[3374]: Disconnected from user deploy 192.168.1.10 port 49053
+Mar  2 01:05:21 web1 sshd[3374]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 01:05:21 web1 systemd-logind[702]: Removed session 117.
+Mar  2 01:17:00 web1 CRON[3621]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 01:17:01 web1 CRON[3621]: pam_unix(cron:session): session closed for user root
+Mar  2 01:47:00 web1 CRON[4252]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 01:47:01 web1 CRON[4252]: pam_unix(cron:session): session closed for user root
+Mar  2 02:05:12 web1 sshd[4632]: Accepted publickey for deploy from 192.168.1.10 port 56148 ssh2: ED25519 SHA256:MRNwVxocJoj9LH2ze5vKe0s0jM8YB1EzKS2A7kqmYwN
+Mar  2 02:05:12 web1 sshd[4632]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 02:05:12 web1 systemd-logind[702]: New session 118 of user deploy.
+Mar  2 02:05:21 web1 sshd[4632]: Received disconnect from 192.168.1.10 port 56148:11: disconnected by user
+Mar  2 02:05:21 web1 sshd[4632]: Disconnected from user deploy 192.168.1.10 port 56148
+Mar  2 02:05:21 web1 sshd[4632]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 02:05:21 web1 systemd-logind[702]: Removed session 118.
+Mar  2 02:17:00 web1 CRON[4880]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 02:17:01 web1 CRON[4880]: pam_unix(cron:session): session closed for user root
+Mar  2 02:47:00 web1 CRON[5511]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 02:47:01 web1 CRON[5511]: pam_unix(cron:session): session closed for user root
+Mar  2 03:05:12 web1 sshd[5893]: Accepted publickey for deploy from 192.168.1.10 port 47581 ssh2: ED25519 SHA256:ePirYc8JXUKbakwc0jFt7dXyc7o55NWyh2ixMfLFPwP
+Mar  2 03:05:12 web1 sshd[5893]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 03:05:12 web1 systemd-logind[702]: New session 119 of user deploy.
+Mar  2 03:05:21 web1 sshd[5893]: Received disconnect from 192.168.1.10 port 47581:11: disconnected by user
+Mar  2 03:05:21 web1 sshd[5893]: Disconnected from user deploy 192.168.1.10 port 47581
+Mar  2 03:05:21 web1 sshd[5893]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 03:05:21 web1 systemd-logind[702]: Removed session 119.
+Mar  2 03:17:00 web1 CRON[6138]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 03:17:01 web1 CRON[6138]: pam_unix(cron:session): session closed for user root
+Mar  2 03:47:00 web1 CRON[6771]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 03:47:01 web1 CRON[6771]: pam_unix(cron:session): session closed for user root
+Mar  2 04:05:12 web1 sshd[7152]: Accepted publickey for deploy from 192.168.1.10 port 51432 ssh2: ED25519 SHA256:7qNFGFoToHx0Lu6pbSTyeGSzk9swDRVE9apdPi9NoE0
+Mar  2 04:05:12 web1 sshd[7152]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 04:05:12 web1 systemd-logind[702]: New session 120 of user deploy.
+Mar  2 04:05:21 web1 sshd[7152]: Received disconnect from 192.168.1.10 port 51432:11: disconnected by user
+Mar  2 04:05:21 web1 sshd[7152]: Disconnected from user deploy 192.168.1.10 port 51432
+Mar  2 04:05:21 web1 sshd[7152]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 04:05:21 web1 systemd-logind[702]: Removed session 120.
+Mar  2 04:17:00 web1 CRON[7402]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 04:17:01 web1 CRON[7402]: pam_unix(cron:session): session closed for user root
+Mar  2 04:47:00 web1 CRON[8031]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 04:47:01 web1 CRON[8031]: pam_unix(cron:session): session closed for user root
+Mar  2 05:05:12 web1 sshd[8412]: Accepted publickey for deploy from 192.168.1.10 port 59527 ssh2: ED25519 SHA256:A0iX3r8EbnjFvCozmVyXnUbJGqLmMUg9UYSszpYFVXp
+Mar  2 05:05:12 web1 sshd[8412]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 05:05:12 web1 systemd-logind[702]: New session 121 of user deploy.
+Mar  2 05:05:21 web1 sshd[8412]: Received disconnect from 192.168.1.10 port 59527:11: disconnected by user
+Mar  2 05:05:21 web1 sshd[8412]: Disconnected from user deploy 192.168.1.10 port 59527
+Mar  2 05:05:21 web1 sshd[8412]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 05:05:21 web1 systemd-logind[702]: Removed session 121.
+Mar  2 05:17:00 web1 CRON[8662]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 05:17:01 web1 CRON[8662]: pam_unix(cron:session): session closed for user root
+Mar  2 05:47:00 web1 CRON[9288]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 05:47:01 web1 CRON[9288]: pam_unix(cron:session): session closed for user root
+Mar  2 06:05:12 web1 sshd[9672]: Accepted publickey for deploy from 192.168.1.10 port 49253 ssh2: ED25519 SHA256:42qayiSQQ4AUPYC469YzJKGrf0EbHxqeLAr2svE0Gz1
+Mar  2 06:05:12 web1 sshd[9672]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 06:05:12 web1 systemd-logind[702]: New session 122 of user deploy.
+Mar  2 06:05:21 web1 sshd[9672]: Received disconnect from 192.168.1.10 port 49253:11: disconnected by user
+Mar  2 06:05:21 web1 sshd[9672]: Disconnected from user deploy 192.168.1.10 port 49253
+Mar  2 06:05:21 web1 sshd[9672]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 06:05:21 web1 systemd-logind[702]: Removed session 122.
+Mar  2 06:17:00 web1 CRON[9918]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 06:17:01 web1 CRON[9918]: pam_unix(cron:session): session closed for user root
+Mar  2 06:47:00 web1 CRON[10550]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 06:47:01 web1 CRON[10550]: pam_unix(cron:session): session closed for user root
+Mar  2 07:05:12 web1 sshd[10933]: Accepted publickey for deploy from 192.168.1.10 port 53354 ssh2: ED25519 SHA256:CDEUgbQvvqJ2dbS0TYR3GSdF5v04YnZwLugb9koJiTn
+Mar  2 07:05:12 web1 sshd[10933]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 07:05:12 web1 systemd-logind[702]: New session 123 of user deploy.
+Mar  2 07:05:21 web1 sshd[10933]: Received disconnect from 192.168.1.10 port 53354:11: disconnected by user
+Mar  2 07:05:21 web1 sshd[10933]: Disconnected from user deploy 192.168.1.10 port 53354
+Mar  2 07:05:21 web1 sshd[10933]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 07:05:21 web1 systemd-logind[702]: Removed session 123.
+Mar  2 07:17:00 web1 CRON[11181]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 07:17:01 web1 CRON[11181]: pam_unix(cron:session): session closed for user root
+Mar  2 07:47:00 web1 CRON[11810]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 07:47:01 web1 CRON[11810]: pam_unix(cron:session): session closed for user root
+Mar  2 08:00:38 web1 sshd[12096]: Accepted publickey for elena from 10.8.0.15 port 42967 ssh2: ED25519 SHA256:cjKKp8RujRTxJ5ryFDGQea7Lh44Nsm3W3mzonxg0DjE
+Mar  2 08:00:38 web1 sshd[12096]: pam_unix(sshd:session): session opened for user elena(uid=1006) by (uid=0)
+Mar  2 08:00:38 web1 systemd-logind[702]: New session 108 of user elena.
+Mar  2 08:05:12 web1 sshd[12189]: Accepted publickey for deploy from 192.168.1.10 port 55752 ssh2: ED25519 SHA256:hWV7nCwJpG3yEVWQFDfvZcq76zkih6sMXAuv5MT9MJ4
+Mar  2 08:05:12 web1 sshd[12189]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 08:05:12 web1 systemd-logind[702]: New session 124 of user deploy.
+Mar  2 08:05:21 web1 sshd[12189]: Received disconnect from 192.168.1.10 port 55752:11: disconnected by user
+Mar  2 08:05:21 web1 sshd[12189]: Disconnected from user deploy 192.168.1.10 port 55752
+Mar  2 08:05:21 web1 sshd[12189]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 08:05:21 web1 systemd-logind[702]: Removed session 124.
+Mar  2 08:17:00 web1 CRON[12440]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 08:17:01 web1 CRON[12440]: pam_unix(cron:session): session closed for user root
+Mar  2 08:24:45 web1 sshd[12604]: Accepted publickey for carla from 10.8.0.13 port 44016 ssh2: ED25519 SHA256:EvZgecrDfWZNUZ1cLVUX6Za5NLD9iUYzxwnVeqNbf8z
+Mar  2 08:24:45 web1 sshd[12604]: pam_unix(sshd:session): session opened for user carla(uid=1003) by (uid=0)
+Mar  2 08:24:45 web1 systemd-logind[702]: New session 104 of user carla.
+Mar  2 08:46:13 web1 sshd[12604]: Received disconnect from 10.8.0.13 port 44016:11: disconnected by user
+Mar  2 08:46:13 web1 sshd[12604]: Disconnected from user carla 10.8.0.13 port 44016
+Mar  2 08:46:13 web1 sshd[12604]: pam_unix(sshd:session): session closed for user carla
+Mar  2 08:46:13 web1 systemd-logind[702]: Removed session 104.
+Mar  2 08:47:00 web1 CRON[13069]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 08:47:01 web1 CRON[13069]: pam_unix(cron:session): session closed for user root
+Mar  2 09:01:45 web1 sshd[13381]: Accepted publickey for hugo from 10.8.0.18 port 58783 ssh2: ED25519 SHA256:iPT44m7n4K9YjcMhwv7McZSecwDT6nqsSq7Fm7Gqqzx
+Mar  2 09:01:45 web1 sshd[13381]: pam_unix(sshd:session): session opened for user hugo(uid=1009) by (uid=0)
+Mar  2 09:01:45 web1 systemd-logind[702]: New session 114 of user hugo.
+Mar  2 09:05:12 web1 sshd[13450]: Accepted publickey for deploy from 192.168.1.10 port 36376 ssh2: ED25519 SHA256:k6gKvcmkeVPpodUMKdeYW0Mj9nkqrPk9bvGARAfaqCr
+Mar  2 09:05:12 web1 sshd[13450]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 09:05:12 web1 systemd-logind[702]: New session 125 of user deploy.
+Mar  2 09:05:21 web1 sshd[13450]: Received disconnect from 192.168.1.10 port 36376:11: disconnected by user
+Mar  2 09:05:21 web1 sshd[13450]: Disconnected from user deploy 192.168.1.10 port 36376
+Mar  2 09:05:21 web1 sshd[13450]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 09:05:21 web1 systemd-logind[702]: Removed session 125.
+Mar  2 09:17:00 web1 CRON[13698]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 09:17:01 web1 CRON[13698]: pam_unix(cron:session): session closed for user root
+Mar  2 09:18:17 web1 sshd[12096]: Received disconnect from 10.8.0.15 port 42967:11: disconnected by user
+Mar  2 09:18:17 web1 sshd[12096]: Disconnected from user elena 10.8.0.15 port 42967
+Mar  2 09:18:17 web1 sshd[12096]: pam_unix(sshd:session): session closed for user elena
+Mar  2 09:18:17 web1 systemd-logind[702]: Removed session 108.
+Mar  2 09:19:34 web1 sshd[13755]: Accepted publickey for dante from 10.8.0.14 port 34963 ssh2: ED25519 SHA256:rabN00kJL2C2GmKw4vfEVDxsjFquihfTDQrYLqVebRt
+Mar  2 09:19:34 web1 sshd[13755]: pam_unix(sshd:session): session opened for user dante(uid=1004) by (uid=0)
+Mar  2 09:19:34 web1 systemd-logind[702]: New session 107 of user dante.
+Mar  2 09:30:00 web1 sshd[13973]: Failed publickey for oscar from 10.8.0.40 port 48199 ssh2: RSA SHA256:7a8340a4e4344a4b677ed87355293c0c
+Mar  2 09:30:00 web1 sshd[13973]: Failed publickey for oscar from 10.8.0.40 port 41798 ssh2: RSA SHA256:8af3496be547a45788e92386c07be0ff
+Mar  2 09:30:00 web1 sshd[13975]: Failed publickey for oscar from 10.8.0.40 port 52412 ssh2: RSA SHA256:e672292978e283fccc9411ce2f5f9166
+Mar  2 09:30:01 web1 sshd[13973]: Failed publickey for oscar from 10.8.0.40 port 44327 ssh2: RSA SHA256:276d1ba59997975f6d74749e9614e0ad
+Mar  2 09:30:01 web1 sshd[13975]: Failed publickey for oscar from 10.8.0.40 port 36238 ssh2: RSA SHA256:b7c4757c0e17d94fc1b3d5eef02a7035
+Mar  2 09:30:01 web1 sshd[13973]: Failed publickey for oscar from 10.8.0.40 port 49580 ssh2: RSA SHA256:b2923972b9e0e97972598d97ea94501f
+Mar  2 09:30:03 web1 sshd[13971]: Accepted publickey for oscar from 10.8.0.40 port 54116 ssh2: ED25519 SHA256:R0bW2bNKHewYufS9CPVJceechmJyiPbLCj5s3PNMBK7
+Mar  2 09:30:03 web1 sshd[13971]: pam_unix(sshd:session): session opened for user oscar(uid=1017) by (uid=0)
+Mar  2 09:30:03 web1 systemd-logind[702]: New session 140 of user oscar.
+Mar  2 09:35:03 web1 sshd[13971]: Received disconnect from 10.8.0.40 port 54116:11: disconnected by user
+Mar  2 09:35:03 web1 sshd[13971]: Disconnected from user oscar 10.8.0.40 port 54116
+Mar  2 09:35:03 web1 sshd[13971]: pam_unix(sshd:session): session closed for user oscar
+Mar  2 09:35:03 web1 systemd-logind[702]: Removed session 140.
+Mar  2 09:45:47 web1 sudo:    jomar : TTY=pts/1 ; PWD=/home/jomar ; USER=root ; COMMAND=/usr/bin/journalctl -u nginx
+Mar  2 09:45:47 web1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by jomar(uid=1000)
+Mar  2 09:45:49 web1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  2 09:47:00 web1 CRON[14328]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 09:47:01 web1 CRON[14328]: pam_unix(cron:session): session closed for user root
+Mar  2 10:05:12 web1 sshd[14710]: Accepted publickey for deploy from 192.168.1.10 port 49217 ssh2: ED25519 SHA256:AvTwdoiVBquSdFtotySDRGRBx6JQrrJ97grA5bn4eVU
+Mar  2 10:05:12 web1 sshd[14710]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 10:05:12 web1 systemd-logind[702]: New session 126 of user deploy.
+Mar  2 10:05:21 web1 sshd[14710]: Received disconnect from 192.168.1.10 port 49217:11: disconnected by user
+Mar  2 10:05:21 web1 sshd[14710]: Disconnected from user deploy 192.168.1.10 port 49217
+Mar  2 10:05:21 web1 sshd[14710]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 10:05:21 web1 systemd-logind[702]: Removed session 126.
+Mar  2 10:15:24 web1 sudo:    felix : TTY=pts/2 ; PWD=/home/felix ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx
+Mar  2 10:15:24 web1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by felix(uid=1000)
+Mar  2 10:15:26 web1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  2 10:15:55 web1 sshd[13381]: Received disconnect from 10.8.0.18 port 58783:11: disconnected by user
+Mar  2 10:15:55 web1 sshd[13381]: Disconnected from user hugo 10.8.0.18 port 58783
+Mar  2 10:15:55 web1 sshd[13381]: pam_unix(sshd:session): session closed for user hugo
+Mar  2 10:15:55 web1 systemd-logind[702]: Removed session 114.
+Mar  2 10:17:00 web1 CRON[14961]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 10:17:01 web1 CRON[14961]: pam_unix(cron:session): session closed for user root
+Mar  2 10:38:25 web1 sshd[13755]: Received disconnect from 10.8.0.14 port 34963:11: disconnected by user
+Mar  2 10:38:25 web1 sshd[13755]: Disconnected from user dante 10.8.0.14 port 34963
+Mar  2 10:38:25 web1 sshd[13755]: pam_unix(sshd:session): session closed for user dante
+Mar  2 10:38:25 web1 systemd-logind[702]: Removed session 107.
+Mar  2 10:47:00 web1 CRON[15587]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 10:47:01 web1 CRON[15587]: pam_unix(cron:session): session closed for user root
+Mar  2 11:01:16 web1 sshd[15889]: Accepted publickey for bruno from 10.8.0.12 port 46580 ssh2: ED25519 SHA256:ysboqzGXEZvmemATGM5Rf5CgGUHPUzfv9BoBWCEUUJY
+Mar  2 11:01:16 web1 sshd[15889]: pam_unix(sshd:session): session opened for user bruno(uid=1002) by (uid=0)
+Mar  2 11:01:16 web1 systemd-logind[702]: New session 103 of user bruno.
+Mar  2 11:05:12 web1 sshd[15971]: Accepted publickey for deploy from 192.168.1.10 port 42538 ssh2: ED25519 SHA256:0qj4gnoMn5E7dwwSy8tsEPLtB9N4bnfCghajs0FSd2E
+Mar  2 11:05:12 web1 sshd[15971]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 11:05:12 web1 systemd-logind[702]: New session 127 of user deploy.
+Mar  2 11:05:21 web1 sshd[15971]: Received disconnect from 192.168.1.10 port 42538:11: disconnected by user
+Mar  2 11:05:21 web1 sshd[15971]: Disconnected from user deploy 192.168.1.10 port 42538
+Mar  2 11:05:21 web1 sshd[15971]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 11:05:21 web1 systemd-logind[702]: Removed session 127.
+Mar  2 11:17:00 web1 CRON[16220]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 11:17:01 web1 CRON[16220]: pam_unix(cron:session): session closed for user root
+Mar  2 11:29:53 web1 sudo:    elena : TTY=pts/3 ; PWD=/home/elena ; USER=root ; COMMAND=/usr/bin/tail /var/log/syslog
+Mar  2 11:29:53 web1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by elena(uid=1000)
+Mar  2 11:29:55 web1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  2 11:47:00 web1 CRON[16846]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 11:47:01 web1 CRON[16846]: pam_unix(cron:session): session closed for user root
+Mar  2 12:05:12 web1 sshd[17234]: Accepted publickey for deploy from 192.168.1.10 port 36862 ssh2: ED25519 SHA256:Pv1ds39jZ1ngyHUiCdC6dsY51w1vsqz2NcCgt0Sf6WF
+Mar  2 12:05:12 web1 sshd[17234]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 12:05:12 web1 systemd-logind[702]: New session 128 of user deploy.
+Mar  2 12:05:21 web1 sshd[17234]: Received disconnect from 192.168.1.10 port 36862:11: disconnected by user
+Mar  2 12:05:21 web1 sshd[17234]: Disconnected from user deploy 192.168.1.10 port 36862
+Mar  2 12:05:21 web1 sshd[17234]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 12:05:21 web1 systemd-logind[702]: Removed session 128.
+Mar  2 12:17:00 web1 CRON[17479]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 12:17:01 web1 CRON[17479]: pam_unix(cron:session): session closed for user root
+Mar  2 12:27:01 web1 sshd[15889]: Received disconnect from 10.8.0.12 port 46580:11: disconnected by user
+Mar  2 12:27:01 web1 sshd[15889]: Disconnected from user bruno 10.8.0.12 port 46580
+Mar  2 12:27:01 web1 sshd[15889]: pam_unix(sshd:session): session closed for user bruno
+Mar  2 12:27:01 web1 systemd-logind[702]: Removed session 103.
+Mar  2 12:47:00 web1 CRON[18106]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 12:47:01 web1 CRON[18106]: pam_unix(cron:session): session closed for user root
+Mar  2 12:49:30 web1 sshd[18159]: Accepted publickey for elena from 10.8.0.15 port 58905 ssh2: ED25519 SHA256:kBhEVT7r107zsPGaXa19n3fC9ovTdfFP0kufNK9pPE2
+Mar  2 12:49:30 web1 sshd[18159]: pam_unix(sshd:session): session opened for user elena(uid=1006) by (uid=0)
+Mar  2 12:49:30 web1 systemd-logind[702]: New session 109 of user elena.
+Mar  2 13:02:08 web1 sshd[18427]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.8.0.41  user=nina
+Mar  2 13:02:10 web1 sshd[18427]: Failed password for nina from 10.8.0.41 port 45079 ssh2
+Mar  2 13:02:11 web1 sshd[18427]: Connection closed by authenticating user nina 10.8.0.41 port 45079 [preauth]
+Mar  2 13:02:34 web1 sshd[18437]: Accepted password for nina from 10.8.0.41 port 33996 ssh2
+Mar  2 13:02:34 web1 sshd[18437]: pam_unix(sshd:session): session opened for user nina(uid=1016) by (uid=0)
+Mar  2 13:02:34 web1 systemd-logind[702]: New session 141 of user nina.
+Mar  2 13:05:12 web1 sshd[18489]: Accepted publickey for deploy from 192.168.1.10 port 60697 ssh2: ED25519 SHA256:pWS1EDzm3LC5ScE7uLm358zRTTo18ix0EXKcVJTgPPj
+Mar  2 13:05:12 web1 sshd[18489]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 13:05:12 web1 systemd-logind[702]: New session 129 of user deploy.
+Mar  2 13:05:15 web1 sudo:    oscar : TTY=pts/3 ; PWD=/home/oscar ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx
+Mar  2 13:05:15 web1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by oscar(uid=1000)
+Mar  2 13:05:17 web1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  2 13:05:21 web1 sshd[18489]: Received disconnect from 192.168.1.10 port 60697:11: disconnected by user
+Mar  2 13:05:21 web1 sshd[18489]: Disconnected from user deploy 192.168.1.10 port 60697
+Mar  2 13:05:21 web1 sshd[18489]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 13:05:21 web1 systemd-logind[702]: Removed session 129.
+Mar  2 13:17:00 web1 CRON[18739]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 13:17:01 web1 CRON[18739]: pam_unix(cron:session): session closed for user root
+Mar  2 13:27:41 web1 sshd[18159]: Received disconnect from 10.8.0.15 port 58905:11: disconnected by user
+Mar  2 13:27:41 web1 sshd[18159]: Disconnected from user elena 10.8.0.15 port 58905
+Mar  2 13:27:41 web1 sshd[18159]: pam_unix(sshd:session): session closed for user elena
+Mar  2 13:27:41 web1 systemd-logind[702]: Removed session 109.
+Mar  2 13:47:00 web1 CRON[19371]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 13:47:01 web1 CRON[19371]: pam_unix(cron:session): session closed for user root
+Mar  2 13:52:19 web1 sshd[19481]: Accepted publickey for dante from 10.8.0.14 port 45537 ssh2: ED25519 SHA256:QnhTpMceaLZUcd0hc51q44syQRSgYa92fykUr8P1bhi
+Mar  2 13:52:19 web1 sshd[19481]: pam_unix(sshd:session): session opened for user dante(uid=1004) by (uid=0)
+Mar  2 13:52:19 web1 systemd-logind[702]: New session 105 of user dante.
+Mar  2 13:55:19 web1 sshd[19481]: Received disconnect from 10.8.0.14 port 45537:11: disconnected by user
+Mar  2 13:55:19 web1 sshd[19481]: Disconnected from user dante 10.8.0.14 port 45537
+Mar  2 13:55:19 web1 sshd[19481]: pam_unix(sshd:session): session closed for user dante
+Mar  2 13:55:19 web1 systemd-logind[702]: Removed session 105.
+Mar  2 13:57:15 web1 sshd[19583]: Accepted publickey for dante from 10.8.0.14 port 44270 ssh2: ED25519 SHA256:LDcMDnLCJgNtKJxa1eBoyAqKE50u2BSRpAxhisTuTsc
+Mar  2 13:57:15 web1 sshd[19583]: pam_unix(sshd:session): session opened for user dante(uid=1004) by (uid=0)
+Mar  2 13:57:15 web1 systemd-logind[702]: New session 106 of user dante.
+Mar  2 13:57:31 web1 sshd[19589]: Accepted publickey for elena from 10.8.0.15 port 58189 ssh2: ED25519 SHA256:rm9aXCJNFSiX4VRW1W1FR26GeeT8RVemJ8A1D80qUbe
+Mar  2 13:57:31 web1 sshd[19589]: pam_unix(sshd:session): session opened for user elena(uid=1006) by (uid=0)
+Mar  2 13:57:31 web1 systemd-logind[702]: New session 110 of user elena.
+Mar  2 14:05:12 web1 sshd[19751]: Accepted publickey for deploy from 192.168.1.10 port 48227 ssh2: ED25519 SHA256:vY5XS2Fd41F8eVmLkELt0N7K7cYPnyeL4HR0x6yK0Qk
+Mar  2 14:05:12 web1 sshd[19751]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 14:05:12 web1 systemd-logind[702]: New session 130 of user deploy.
+Mar  2 14:05:21 web1 sshd[19751]: Received disconnect from 192.168.1.10 port 48227:11: disconnected by user
+Mar  2 14:05:21 web1 sshd[19751]: Disconnected from user deploy 192.168.1.10 port 48227
+Mar  2 14:05:21 web1 sshd[19751]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 14:05:21 web1 systemd-logind[702]: Removed session 130.
+Mar  2 14:14:15 web1 sshd[19944]: Accepted publickey for alice from 10.8.0.11 port 48693 ssh2: ED25519 SHA256:Z4NLE1jcRRMS8eksL8VU5SbNmSNAV5M8GddHEpKiVKi
+Mar  2 14:14:15 web1 sshd[19944]: pam_unix(sshd:session): session opened for user alice(uid=1000) by (uid=0)
+Mar  2 14:14:15 web1 systemd-logind[702]: New session 101 of user alice.
+Mar  2 14:15:48 web1 sshd[18437]: Received disconnect from 10.8.0.41 port 33996:11: disconnected by user
+Mar  2 14:15:48 web1 sshd[18437]: Disconnected from user nina 10.8.0.41 port 33996
+Mar  2 14:15:48 web1 sshd[18437]: pam_unix(sshd:session): session closed for user nina
+Mar  2 14:15:48 web1 systemd-logind[702]: Removed session 141.
+Mar  2 14:17:00 web1 CRON[20000]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 14:17:01 web1 CRON[20000]: pam_unix(cron:session): session closed for user root
+Mar  2 14:36:05 web1 sshd[19583]: Received disconnect from 10.8.0.14 port 44270:11: disconnected by user
+Mar  2 14:36:05 web1 sshd[19583]: Disconnected from user dante 10.8.0.14 port 44270
+Mar  2 14:36:05 web1 sshd[19583]: pam_unix(sshd:session): session closed for user dante
+Mar  2 14:36:05 web1 systemd-logind[702]: Removed session 106.
+Mar  2 14:41:18 web1 sshd[20511]: Accepted publickey for ines from 10.8.0.19 port 40057 ssh2: ED25519 SHA256:QnUjKfewxfF1oE3JLx7ycyojPazTMg4STe0JScn0snb
+Mar  2 14:41:18 web1 sshd[20511]: pam_unix(sshd:session): session opened for user ines(uid=1010) by (uid=0)
+Mar  2 14:41:18 web1 systemd-logind[702]: New session 115 of user ines.
+Mar  2 14:47:00 web1 CRON[20627]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 14:47:01 web1 CRON[20627]: pam_unix(cron:session): session closed for user root
+Mar  2 14:47:58 web1 sshd[19589]: Received disconnect from 10.8.0.15 port 58189:11: disconnected by user
+Mar  2 14:47:58 web1 sshd[19589]: Disconnected from user elena 10.8.0.15 port 58189
+Mar  2 14:47:58 web1 sshd[19589]: pam_unix(sshd:session): session closed for user elena
+Mar  2 14:47:58 web1 systemd-logind[702]: Removed session 110.
+Mar  2 14:48:24 web1 sshd[19944]: Received disconnect from 10.8.0.11 port 48693:11: disconnected by user
+Mar  2 14:48:24 web1 sshd[19944]: Disconnected from user alice 10.8.0.11 port 48693
+Mar  2 14:48:24 web1 sshd[19944]: pam_unix(sshd:session): session closed for user alice
+Mar  2 14:48:24 web1 systemd-logind[702]: Removed session 101.
+Mar  2 15:05:12 web1 sshd[21014]: Accepted publickey for deploy from 192.168.1.10 port 35654 ssh2: ED25519 SHA256:bXAqa4VjUm1t0QKXb0wWPXL0R9PQBjmccF0AWD5dGUe
+Mar  2 15:05:12 web1 sshd[21014]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 15:05:12 web1 systemd-logind[702]: New session 131 of user deploy.
+Mar  2 15:05:21 web1 sshd[21014]: Received disconnect from 192.168.1.10 port 35654:11: disconnected by user
+Mar  2 15:05:21 web1 sshd[21014]: Disconnected from user deploy 192.168.1.10 port 35654
+Mar  2 15:05:21 web1 sshd[21014]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 15:05:21 web1 systemd-logind[702]: Removed session 131.
+Mar  2 15:11:44 web1 sshd[20511]: Received disconnect from 10.8.0.19 port 40057:11: disconnected by user
+Mar  2 15:11:44 web1 sshd[20511]: Disconnected from user ines 10.8.0.19 port 40057
+Mar  2 15:11:44 web1 sshd[20511]: pam_unix(sshd:session): session closed for user ines
+Mar  2 15:11:44 web1 systemd-logind[702]: Removed session 115.
+Mar  2 15:11:46 web1 sshd[21149]: Accepted publickey for felix from 10.8.0.16 port 34513 ssh2: ED25519 SHA256:CoemJTYe9c7QRNGQ7eC8bRvNPBnpn7p4qJQoEMFJnTW
+Mar  2 15:11:46 web1 sshd[21149]: pam_unix(sshd:session): session opened for user felix(uid=1007) by (uid=0)
+Mar  2 15:11:46 web1 systemd-logind[702]: New session 112 of user felix.
+Mar  2 15:17:00 web1 CRON[21257]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 15:17:01 web1 CRON[21257]: pam_unix(cron:session): session closed for user root
+Mar  2 15:47:00 web1 CRON[21889]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 15:47:01 web1 CRON[21889]: pam_unix(cron:session): session closed for user root
+Mar  2 16:04:10 web1 sudo:    karina : TTY=pts/0 ; PWD=/home/karina ; USER=root ; COMMAND=/usr/bin/apt update
+Mar  2 16:04:10 web1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by karina(uid=1000)
+Mar  2 16:04:12 web1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  2 16:05:12 web1 sshd[22271]: Accepted publickey for deploy from 192.168.1.10 port 38554 ssh2: ED25519 SHA256:19UP3eQNHceAtzAMfrUtVJETBA6p6vmEHzPGAu0ba40
+Mar  2 16:05:12 web1 sshd[22271]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 16:05:12 web1 systemd-logind[702]: New session 132 of user deploy.
+Mar  2 16:05:21 web1 sshd[22271]: Received disconnect from 192.168.1.10 port 38554:11: disconnected by user
+Mar  2 16:05:21 web1 sshd[22271]: Disconnected from user deploy 192.168.1.10 port 38554
+Mar  2 16:05:21 web1 sshd[22271]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 16:05:21 web1 systemd-logind[702]: Removed session 132.
+Mar  2 16:17:00 web1 CRON[22521]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 16:17:01 web1 CRON[22521]: pam_unix(cron:session): session closed for user root
+Mar  2 16:22:27 web1 sshd[21149]: Received disconnect from 10.8.0.16 port 34513:11: disconnected by user
+Mar  2 16:22:27 web1 sshd[21149]: Disconnected from user felix 10.8.0.16 port 34513
+Mar  2 16:22:27 web1 sshd[21149]: pam_unix(sshd:session): session closed for user felix
+Mar  2 16:22:27 web1 systemd-logind[702]: Removed session 112.
+Mar  2 16:35:39 web1 sshd[22909]: Accepted publickey for gia from 10.8.0.17 port 56458 ssh2: ED25519 SHA256:agFnuzLENhv3mUvEFND0jtivsgfUyCGCQc56KUdStr8
+Mar  2 16:35:39 web1 sshd[22909]: pam_unix(sshd:session): session opened for user gia(uid=1008) by (uid=0)
+Mar  2 16:35:39 web1 systemd-logind[702]: New session 113 of user gia.
+Mar  2 16:44:17 web1 sudo:    bruno : TTY=pts/1 ; PWD=/home/bruno ; USER=root ; COMMAND=/usr/bin/apt update
+Mar  2 16:44:17 web1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by bruno(uid=1000)
+Mar  2 16:44:19 web1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  2 16:47:00 web1 CRON[23151]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 16:47:01 web1 CRON[23151]: pam_unix(cron:session): session closed for user root
+Mar  2 17:05:12 web1 sshd[23530]: Accepted publickey for deploy from 192.168.1.10 port 54868 ssh2: ED25519 SHA256:v3nMErm16cDRGuM6QtzBYiJRPm16477a9MNUuGDD7TF
+Mar  2 17:05:12 web1 sshd[23530]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 17:05:12 web1 systemd-logind[702]: New session 133 of user deploy.
+Mar  2 17:05:21 web1 sshd[23530]: Received disconnect from 192.168.1.10 port 54868:11: disconnected by user
+Mar  2 17:05:21 web1 sshd[23530]: Disconnected from user deploy 192.168.1.10 port 54868
+Mar  2 17:05:21 web1 sshd[23530]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 17:05:21 web1 systemd-logind[702]: Removed session 133.
+Mar  2 17:11:07 web1 sshd[23658]: Accepted publickey for felix from 10.8.0.16 port 32884 ssh2: ED25519 SHA256:Q3QLZuEqJdowoEnngpx8PZYGCuyRdB1vok0tz7gpe53
+Mar  2 17:11:07 web1 sshd[23658]: pam_unix(sshd:session): session opened for user felix(uid=1007) by (uid=0)
+Mar  2 17:11:07 web1 systemd-logind[702]: New session 111 of user felix.
+Mar  2 17:17:00 web1 CRON[23778]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 17:17:01 web1 CRON[23778]: pam_unix(cron:session): session closed for user root
+Mar  2 17:19:11 web1 sshd[23825]: Accepted publickey for alice from 10.8.0.11 port 34542 ssh2: ED25519 SHA256:Ev9omM75sdJenb42tCwFX3Gq5L2aNBJyNuDYmADbDjR
+Mar  2 17:19:11 web1 sshd[23825]: pam_unix(sshd:session): session opened for user alice(uid=1000) by (uid=0)
+Mar  2 17:19:11 web1 systemd-logind[702]: New session 102 of user alice.
+Mar  2 17:24:07 web1 sshd[23658]: Received disconnect from 10.8.0.16 port 32884:11: disconnected by user
+Mar  2 17:24:07 web1 sshd[23658]: Disconnected from user felix 10.8.0.16 port 32884
+Mar  2 17:24:07 web1 sshd[23658]: pam_unix(sshd:session): session closed for user felix
+Mar  2 17:24:07 web1 systemd-logind[702]: Removed session 111.
+Mar  2 17:31:11 web1 sshd[22909]: Received disconnect from 10.8.0.17 port 56458:11: disconnected by user
+Mar  2 17:31:11 web1 sshd[22909]: Disconnected from user gia 10.8.0.17 port 56458
+Mar  2 17:31:11 web1 sshd[22909]: pam_unix(sshd:session): session closed for user gia
+Mar  2 17:31:11 web1 systemd-logind[702]: Removed session 113.
+Mar  2 17:47:00 web1 CRON[24409]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 17:47:01 web1 CRON[24409]: pam_unix(cron:session): session closed for user root
+Mar  2 17:53:20 web1 sudo:    bruno : TTY=pts/1 ; PWD=/home/bruno ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx
+Mar  2 17:53:20 web1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by bruno(uid=1000)
+Mar  2 17:53:22 web1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  2 17:54:52 web1 sudo:    alice : TTY=pts/2 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl reload nginx
+Mar  2 17:54:52 web1 sudo: pam_unix(sudo:session): session opened for user root(uid=0) by alice(uid=1000)
+Mar  2 17:54:54 web1 sudo: pam_unix(sudo:session): session closed for user root
+Mar  2 18:05:12 web1 sshd[24793]: Accepted publickey for deploy from 192.168.1.10 port 48976 ssh2: ED25519 SHA256:pjNhgS1JsviF9ChVa10uU7ZXsmLG6jU4FhGLdEvJDkR
+Mar  2 18:05:12 web1 sshd[24793]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 18:05:12 web1 systemd-logind[702]: New session 134 of user deploy.
+Mar  2 18:05:21 web1 sshd[24793]: Received disconnect from 192.168.1.10 port 48976:11: disconnected by user
+Mar  2 18:05:21 web1 sshd[24793]: Disconnected from user deploy 192.168.1.10 port 48976
+Mar  2 18:05:21 web1 sshd[24793]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 18:05:21 web1 systemd-logind[702]: Removed session 134.
+Mar  2 18:07:41 web1 sshd[23825]: Received disconnect from 10.8.0.11 port 34542:11: disconnected by user
+Mar  2 18:07:41 web1 sshd[23825]: Disconnected from user alice 10.8.0.11 port 34542
+Mar  2 18:07:41 web1 sshd[23825]: pam_unix(sshd:session): session closed for user alice
+Mar  2 18:07:41 web1 systemd-logind[702]: Removed session 102.
+Mar  2 18:17:00 web1 CRON[25038]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 18:17:01 web1 CRON[25038]: pam_unix(cron:session): session closed for user root
+Mar  2 18:47:00 web1 CRON[25672]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 18:47:01 web1 CRON[25672]: pam_unix(cron:session): session closed for user root
+Mar  2 19:05:12 web1 sshd[26050]: Accepted publickey for deploy from 192.168.1.10 port 49103 ssh2: ED25519 SHA256:Xnq3bMsNfj77ugVjCz7QVmpps7pFDtZJDZ4y2unWLLc
+Mar  2 19:05:12 web1 sshd[26050]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 19:05:12 web1 systemd-logind[702]: New session 135 of user deploy.
+Mar  2 19:05:21 web1 sshd[26050]: Received disconnect from 192.168.1.10 port 49103:11: disconnected by user
+Mar  2 19:05:21 web1 sshd[26050]: Disconnected from user deploy 192.168.1.10 port 49103
+Mar  2 19:05:21 web1 sshd[26050]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 19:05:21 web1 systemd-logind[702]: Removed session 135.
+Mar  2 19:17:00 web1 CRON[26302]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 19:17:01 web1 CRON[26302]: pam_unix(cron:session): session closed for user root
+Mar  2 19:47:00 web1 CRON[26932]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 19:47:01 web1 CRON[26932]: pam_unix(cron:session): session closed for user root
+Mar  2 20:05:12 web1 sshd[27314]: Accepted publickey for deploy from 192.168.1.10 port 35355 ssh2: ED25519 SHA256:qVqyG5wztWKqKSEtxTApxtiRJxKVe4Bs84kcyn20Wuf
+Mar  2 20:05:12 web1 sshd[27314]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 20:05:12 web1 systemd-logind[702]: New session 136 of user deploy.
+Mar  2 20:05:21 web1 sshd[27314]: Received disconnect from 192.168.1.10 port 35355:11: disconnected by user
+Mar  2 20:05:21 web1 sshd[27314]: Disconnected from user deploy 192.168.1.10 port 35355
+Mar  2 20:05:21 web1 sshd[27314]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 20:05:21 web1 systemd-logind[702]: Removed session 136.
+Mar  2 20:17:00 web1 CRON[27561]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 20:17:01 web1 CRON[27561]: pam_unix(cron:session): session closed for user root
+Mar  2 20:47:00 web1 CRON[28188]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 20:47:01 web1 CRON[28188]: pam_unix(cron:session): session closed for user root
+Mar  2 21:05:12 web1 sshd[28572]: Accepted publickey for deploy from 192.168.1.10 port 48965 ssh2: ED25519 SHA256:7dYKudvaFpuexCxsVrmrE7LspMenhUXsnAY9GU36BiL
+Mar  2 21:05:12 web1 sshd[28572]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 21:05:12 web1 systemd-logind[702]: New session 137 of user deploy.
+Mar  2 21:05:21 web1 sshd[28572]: Received disconnect from 192.168.1.10 port 48965:11: disconnected by user
+Mar  2 21:05:21 web1 sshd[28572]: Disconnected from user deploy 192.168.1.10 port 48965
+Mar  2 21:05:21 web1 sshd[28572]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 21:05:21 web1 systemd-logind[702]: Removed session 137.
+Mar  2 21:17:00 web1 CRON[28821]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 21:17:01 web1 CRON[28821]: pam_unix(cron:session): session closed for user root
+Mar  2 21:47:00 web1 CRON[29451]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 21:47:01 web1 CRON[29451]: pam_unix(cron:session): session closed for user root
+Mar  2 22:05:12 web1 sshd[29831]: Accepted publickey for deploy from 192.168.1.10 port 38250 ssh2: ED25519 SHA256:JFHEJw9Xga6RZbJqv3rfZ9a3DXcJ8vBUECdUCnPqFGs
+Mar  2 22:05:12 web1 sshd[29831]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 22:05:12 web1 systemd-logind[702]: New session 138 of user deploy.
+Mar  2 22:05:21 web1 sshd[29831]: Received disconnect from 192.168.1.10 port 38250:11: disconnected by user
+Mar  2 22:05:21 web1 sshd[29831]: Disconnected from user deploy 192.168.1.10 port 38250
+Mar  2 22:05:21 web1 sshd[29831]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 22:05:21 web1 systemd-logind[702]: Removed session 138.
+Mar  2 22:17:00 web1 CRON[30080]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 22:17:01 web1 CRON[30080]: pam_unix(cron:session): session closed for user root
+Mar  2 22:47:00 web1 CRON[30706]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 22:47:01 web1 CRON[30706]: pam_unix(cron:session): session closed for user root
+Mar  2 23:05:12 web1 sshd[31090]: Accepted publickey for deploy from 192.168.1.10 port 43233 ssh2: ED25519 SHA256:j3u2zbXHbuvG1X2uuwF59GVZGRVWdEF9c68nSDjKhQP
+Mar  2 23:05:12 web1 sshd[31090]: pam_unix(sshd:session): session opened for user deploy(uid=1005) by (uid=0)
+Mar  2 23:05:12 web1 systemd-logind[702]: New session 139 of user deploy.
+Mar  2 23:05:21 web1 sshd[31090]: Received disconnect from 192.168.1.10 port 43233:11: disconnected by user
+Mar  2 23:05:21 web1 sshd[31090]: Disconnected from user deploy 192.168.1.10 port 43233
+Mar  2 23:05:21 web1 sshd[31090]: pam_unix(sshd:session): session closed for user deploy
+Mar  2 23:05:21 web1 systemd-logind[702]: Removed session 139.
+Mar  2 23:17:00 web1 CRON[31340]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 23:17:01 web1 CRON[31340]: pam_unix(cron:session): session closed for user root
+Mar  2 23:47:00 web1 CRON[31970]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Mar  2 23:47:01 web1 CRON[31970]: pam_unix(cron:session): session closed for user root

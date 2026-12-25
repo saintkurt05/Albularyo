@@ -1,0 +1,158 @@
+file,ip,label,category,failures,note
+normal_day.log,10.8.0.11,benign,normal_login,0,alice working normally
+normal_day.log,10.8.0.12,benign,normal_login,0,bruno working normally
+normal_day.log,10.8.0.13,benign,normal_login,0,carla working normally
+normal_day.log,10.8.0.14,benign,normal_login,0,dante working normally
+normal_day.log,10.8.0.15,benign,normal_login,0,elena working normally
+normal_day.log,10.8.0.16,benign,normal_login,0,felix working normally
+normal_day.log,10.8.0.17,benign,normal_login,0,gia working normally
+normal_day.log,10.8.0.18,benign,normal_login,0,hugo working normally
+normal_day.log,10.8.0.19,benign,normal_login,0,ines working normally
+normal_day.log,192.168.1.10,benign,automation,0,hourly deploy job with a key
+normal_day.log,10.8.0.40,benign,agent_keys,0,ssh agent offered six keys before the right one
+normal_day.log,10.8.0.41,benign,typo,1,one typo then success
+typos.log,192.168.20.31,benign,typo,1,1 wrong then success
+typos.log,192.168.20.32,benign,typo,1,1 wrong then success
+typos.log,192.168.20.33,benign,typo,2,2 wrong then success
+typos.log,192.168.20.34,benign,typo,1,1 wrong then success
+typos.log,192.168.20.35,benign,typo,3,3 wrong then success
+typos.log,192.168.20.36,benign,typo,2,2 wrong then success
+typos.log,192.168.20.37,benign,typo,1,1 wrong then success
+typos.log,192.168.20.38,benign,typo,4,4 wrong then success
+typos.log,192.168.20.39,benign,typo,1,1 wrong then success
+typos.log,192.168.20.40,benign,typo,2,2 wrong then success
+typos.log,192.168.20.41,benign,typo,3,3 wrong then success
+typos.log,192.168.20.42,benign,typo,1,1 wrong then success
+typos.log,192.168.20.43,benign,typo,4,4 wrong then success
+typos.log,192.168.20.60,benign,typo,3,gave up after 3 and came back later
+distributed_noise.log,198.51.100.37,benign,scattered_typos,2,sftp customer mistyped 2 then logged in
+distributed_noise.log,203.0.113.240,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,198.51.100.201,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,203.0.113.181,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,198.51.100.23,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,203.0.113.48,benign,scattered_typos,2,sftp customer mistyped 2 then logged in
+distributed_noise.log,198.51.100.62,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,203.0.113.182,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,198.51.100.202,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,203.0.113.22,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,198.51.100.185,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,203.0.113.199,benign,scattered_typos,2,sftp customer mistyped 2 then logged in
+distributed_noise.log,198.51.100.89,benign,scattered_typos,2,sftp customer mistyped 2 then logged in
+distributed_noise.log,203.0.113.198,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,198.51.100.223,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,203.0.113.55,benign,scattered_typos,2,sftp customer mistyped 2 then logged in
+distributed_noise.log,198.51.100.241,benign,scattered_typos,2,sftp customer mistyped 2 then logged in
+distributed_noise.log,203.0.113.186,benign,scattered_typos,2,sftp customer mistyped 2 then logged in
+distributed_noise.log,198.51.100.110,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,203.0.113.217,benign,scattered_typos,2,sftp customer mistyped 2 then logged in
+distributed_noise.log,198.51.100.233,benign,scattered_typos,2,sftp customer mistyped 2 then logged in
+distributed_noise.log,203.0.113.168,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,198.51.100.164,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,203.0.113.206,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,198.51.100.84,benign,scattered_typos,1,sftp customer mistyped 1 then logged in
+distributed_noise.log,203.0.113.82,benign,scattered_typos,2,sftp customer mistyped 2 then logged in
+distributed_noise.log,192.0.2.20,benign,banner_scan,0,read the ssh banner and never tried a password
+distributed_noise.log,192.0.2.57,benign,banner_scan,0,read the ssh banner and never tried a password
+distributed_noise.log,192.0.2.94,benign,banner_scan,0,read the ssh banner and never tried a password
+distributed_noise.log,192.0.2.131,benign,banner_scan,0,read the ssh banner and never tried a password
+bruteforce_basic.log,10.8.0.11,benign,normal_login,0,alice working normally
+bruteforce_basic.log,10.8.0.12,benign,normal_login,0,bruno working normally
+bruteforce_basic.log,10.8.0.13,benign,normal_login,0,carla working normally
+bruteforce_basic.log,10.8.0.14,benign,normal_login,0,dante working normally
+bruteforce_basic.log,10.8.0.30,benign,typo,2,2 wrong then success
+bruteforce_basic.log,203.0.113.10,attack,fast_brute_force,40,40 guesses about 2s apart
+bruteforce_basic.log,203.0.113.44,attack,fast_brute_force,15,15 guesses about 3s apart
+bruteforce_basic.log,198.51.100.7,attack,fast_brute_force,120,120 guesses about 1s apart
+bruteforce_basic.log,198.51.100.91,attack,fast_brute_force,25,25 guesses about 4s apart
+bruteforce_basic.log,192.0.2.33,attack,fast_brute_force,10,10 guesses about 5s apart
+bruteforce_basic.log,192.0.2.180,attack,fast_brute_force,60,60 guesses about 2s apart
+bruteforce_mixed.log,10.8.0.11,benign,normal_login,0,alice working normally
+bruteforce_mixed.log,10.8.0.12,benign,normal_login,0,bruno working normally
+bruteforce_mixed.log,10.8.0.13,benign,normal_login,0,carla working normally
+bruteforce_mixed.log,10.8.0.14,benign,normal_login,0,dante working normally
+bruteforce_mixed.log,10.8.0.15,benign,normal_login,0,elena working normally
+bruteforce_mixed.log,10.8.0.16,benign,normal_login,0,felix working normally
+bruteforce_mixed.log,10.8.0.17,benign,normal_login,0,gia working normally
+bruteforce_mixed.log,10.8.0.18,benign,normal_login,0,hugo working normally
+bruteforce_mixed.log,10.8.0.19,benign,normal_login,0,ines working normally
+bruteforce_mixed.log,10.8.0.20,benign,normal_login,0,jomar working normally
+bruteforce_mixed.log,10.8.0.50,benign,typo,1,1 wrong then success
+bruteforce_mixed.log,10.8.0.51,benign,typo,2,2 wrong then success
+bruteforce_mixed.log,10.8.0.52,benign,typo,3,3 wrong then success
+bruteforce_mixed.log,10.8.0.53,benign,typo,1,1 wrong then success
+bruteforce_mixed.log,203.0.113.5,attack,fast_brute_force,80,80 guesses about 1s apart
+bruteforce_mixed.log,203.0.113.61,attack,fast_brute_force,45,45 guesses about 2s apart
+bruteforce_mixed.log,198.51.100.14,attack,fast_brute_force,30,30 guesses about 3s apart
+bruteforce_mixed.log,198.51.100.77,attack,fast_brute_force,22,22 guesses about 5s apart
+bruteforce_mixed.log,192.0.2.71,attack,fast_brute_force,30,30 guesses about 6s apart
+bruteforce_mixed.log,203.0.113.120,attack,paced_brute_force,40,40 guesses about 12s apart
+bruteforce_mixed.log,198.51.100.200,attack,paced_brute_force,40,40 guesses about 15s apart
+bruteforce_mixed.log,192.0.2.9,attack,paced_brute_force,40,40 guesses about 20s apart
+bruteforce_mixed.log,192.0.2.101,attack,paced_brute_force,40,40 guesses about 30s apart
+bruteforce_mixed.log,203.0.113.222,attack,compromise,34,34 guesses then a successful login
+edge_cases.log,203.0.113.11,attack,threshold_boundary_attack,4,4 guesses then moved on
+edge_cases.log,203.0.113.12,attack,threshold_boundary_attack,5,exactly 5 guesses in 32s
+edge_cases.log,203.0.113.13,attack,window_boundary_attack,5,5 guesses spanning exactly 60s
+edge_cases.log,203.0.113.14,attack,window_boundary_attack,5,5 guesses spanning 61s
+edge_cases.log,10.8.0.21,benign,threshold_boundary_benign,4,4 quick typos then success
+edge_cases.log,10.8.0.22,benign,threshold_boundary_benign,5,caps lock: 5 quick typos then success
+edge_cases.log,198.51.100.31,attack,message_repeated_attack,8,1 + 7 collapsed guesses
+edge_cases.log,10.8.0.23,benign,message_repeated_benign,3,1 + 2 collapsed typos then success
+edge_cases.log,2001:db8:dead::42,attack,ipv6_attack,14,14 guesses over IPv6
+edge_cases.log,2001:db8:10::7,benign,ipv6_benign,1,one typo over IPv6
+edge_cases.log,198.51.100.66,attack,username_injection,9,9 guesses with a forged source in the username
+edge_cases.log,10.0.0.5,benign,injection_victim,0,framed by 198.51.100.66 and only logged in
+edge_cases.log,192.0.2.55,attack,sshd_session_tag,12,12 guesses logged by sshd-session
+edge_cases.log,192.0.2.88,attack,out_of_order_attack,6,6 guesses in 50s with shuffled lines
+edge_cases.log,10.8.0.24,benign,out_of_order_benign,5,5 typos hours apart delivered together
+edge_cases.log,192.0.2.140,attack,truncated_lines,6,8 guesses of which 2 lines are truncated
+iso8601.log,10.8.0.71,benign,normal_login,0,alice working normally
+iso8601.log,10.8.0.72,benign,normal_login,0,bruno working normally
+iso8601.log,10.8.0.73,benign,normal_login,0,carla working normally
+iso8601.log,10.8.0.74,benign,normal_login,0,dante working normally
+iso8601.log,10.8.0.75,benign,normal_login,0,elena working normally
+iso8601.log,10.8.0.81,benign,typo,1,1 wrong then success
+iso8601.log,10.8.0.82,benign,typo,2,2 wrong then success
+iso8601.log,10.8.0.83,benign,typo,3,3 wrong then success
+iso8601.log,203.0.113.151,attack,fast_brute_force,35,35 guesses about 2s apart
+iso8601.log,198.51.100.160,attack,fast_brute_force,18,18 guesses about 4s apart
+iso8601.log,2001:db8:f00d::9,attack,fast_brute_force,26,26 guesses about 3s apart
+iso8601.log,192.0.2.205,attack,mixed_offsets,8,8 guesses across two servers with different UTC offsets
+hard_cases.log,10.8.0.11,benign,normal_login,0,alice working normally
+hard_cases.log,10.8.0.12,benign,normal_login,0,bruno working normally
+hard_cases.log,10.8.0.13,benign,normal_login,0,carla working normally
+hard_cases.log,10.8.0.14,benign,normal_login,0,dante working normally
+hard_cases.log,10.8.0.15,benign,normal_login,0,elena working normally
+hard_cases.log,10.8.0.16,benign,normal_login,0,felix working normally
+hard_cases.log,203.0.113.19,attack,low_and_slow,60,60 guesses about 90s apart
+hard_cases.log,203.0.113.83,attack,low_and_slow,50,50 guesses about 120s apart
+hard_cases.log,198.51.100.42,attack,low_and_slow,40,40 guesses about 180s apart
+hard_cases.log,192.0.2.17,attack,low_and_slow,40,40 guesses about 240s apart
+hard_cases.log,192.0.2.230,attack,low_and_slow,70,70 guesses about 300s apart
+hard_cases.log,198.51.100.119,attack,threshold_evasion,24,6 rounds of 4 guesses with a long pause between
+hard_cases.log,203.0.113.173,attack,threshold_evasion,24,6 rounds of 4 guesses with a long pause between
+hard_cases.log,192.0.2.168,attack,distributed_spray,2,botnet member with 2 tries
+hard_cases.log,198.51.100.192,attack,distributed_spray,4,botnet member with 4 tries
+hard_cases.log,203.0.113.97,attack,distributed_spray,1,botnet member with 1 try
+hard_cases.log,192.0.2.68,attack,distributed_spray,3,botnet member with 3 tries
+hard_cases.log,198.51.100.47,attack,distributed_spray,2,botnet member with 2 tries
+hard_cases.log,203.0.113.152,attack,distributed_spray,4,botnet member with 4 tries
+hard_cases.log,192.0.2.209,attack,distributed_spray,2,botnet member with 2 tries
+hard_cases.log,198.51.100.105,attack,distributed_spray,4,botnet member with 4 tries
+hard_cases.log,203.0.113.219,attack,distributed_spray,3,botnet member with 3 tries
+hard_cases.log,192.0.2.69,attack,distributed_spray,2,botnet member with 2 tries
+hard_cases.log,198.51.100.120,attack,distributed_spray,3,botnet member with 3 tries
+hard_cases.log,203.0.113.101,attack,distributed_spray,1,botnet member with 1 try
+hard_cases.log,192.0.2.134,attack,distributed_spray,4,botnet member with 4 tries
+hard_cases.log,198.51.100.216,attack,distributed_spray,3,botnet member with 3 tries
+hard_cases.log,2001:db8:bad:1::1,attack,ipv6_rotation,3,3 tries before hopping to the next address
+hard_cases.log,2001:db8:bad:1::2,attack,ipv6_rotation,3,3 tries before hopping to the next address
+hard_cases.log,2001:db8:bad:1::3,attack,ipv6_rotation,3,3 tries before hopping to the next address
+hard_cases.log,2001:db8:bad:1::4,attack,ipv6_rotation,3,3 tries before hopping to the next address
+hard_cases.log,192.168.50.1,benign,nat_gateway,7,4 employees behind one NAT after a password change
+hard_cases.log,192.168.51.1,benign,nat_gateway,3,2 employees behind one NAT with 3 typos
+hard_cases.log,192.168.1.20,benign,misconfigured_script,12,backup job retries an expired password every 5s
+hard_cases.log,192.168.1.21,benign,misconfigured_script,60,monitoring probe with a stale password every 5 min
+hard_cases.log,192.168.1.22,benign,misconfigured_script,36,sync job makes 3 tries every 2 hours
+hard_cases.log,10.8.0.61,benign,forgetful_user,6,6 hurried tries then success
+hard_cases.log,10.8.0.62,benign,forgetful_user,5,5 slow tries then success

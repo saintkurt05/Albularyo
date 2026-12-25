@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Aswang, a shapeshifter in human form">
+<g stroke-linejoin="miter" stroke-linecap="butt">
+<path d="M76 118L46 72L4 60L14 96L2 130L30 128L36 158L60 144L78 166ZM124 118L154 72L196 60L186 96L198 130L170 128L164 158L140 144L122 166Z" fill="#4A30B8" stroke="#000" stroke-width="6"/>
+<path d="M46 72L40 128M154 72L160 128" fill="none" stroke="#000" stroke-width="5"/>
+<path d="M100 14Q152 16 152 78L160 176L142 162L134 186L100 170L66 186L58 162L40 176L48 78Q48 16 100 14Z" fill="#000" stroke="#000" stroke-width="4"/>
+<path d="M66 206Q64 160 100 156Q136 160 134 206Z" fill="#E0457A" stroke="#000" stroke-width="6"/>
+<path d="M100 42Q132 44 132 84Q130 122 100 134Q70 122 68 84Q68 44 100 42Z" fill="#FAFAFA" stroke="#000" stroke-width="6"/>
+<path d="M62 30H138L136 70L100 54L64 70Z" fill="#000" stroke="#000" stroke-width="3"/>
+<path d="M76 78L96 86L92 96L78 92ZM124 78L104 86L108 96L122 92Z" fill="#E0113C" stroke="#000" stroke-width="4"/>
+<path d="M82 106H118L110 118H90Z" fill="#000" stroke="#000" stroke-width="3"/>
+<path d="M85 106l5 9l5 -9zM105 106l5 9l5 -9z" fill="#FAFAFA"/>
+<path d="M95 114H105V142Q110 154 100 162Q104 148 95 140Z" fill="#FF78A5" stroke="#000" stroke-width="4"/>
+</g>
+</svg>
