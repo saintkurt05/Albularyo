@@ -7,6 +7,8 @@ An *albularyo* is a folk healer, the person you visit to learn what is causing y
 to do about it. Version 1 diagnoses one thing, the **Kapre**, and publishes how often it gets that
 right and wrong.
 
+**[Try the web viewer](https://saintkurt05.github.io/Albularyo/)** with the demo report, no install needed.
+
 - No dependencies beyond a C11 compiler, `make` and a POSIX system (Linux or macOS)
 - Text report for people, JSON report for scripts
 - Static web viewer that opens from disk
@@ -227,15 +229,14 @@ where the method fails. It is not evidence of real-world performance.
 
 ## Web viewer
 
-Open `web/index.html` directly, or run `make serve` and visit <http://localhost:8000>. It starts with
+Use the [hosted viewer](https://saintkurt05.github.io/Albularyo/), open `web/index.html` directly, or run `make serve` and visit <http://localhost:8000>. It starts with
 the demo report. To view your own:
 
 ```sh
 ./albularyo --json report.json /path/to/auth.log
 ```
 
-Then drag `report.json` onto the page. The page runs locally and the report contents never leave your
-browser. It does load its fonts from Google Fonts, so Google receives an ordinary font request.
+Then drag `report.json` onto the page. The page reads it in your browser and never uploads it. It does load its fonts from Google Fonts, so Google receives an ordinary font request.
 
 ## Command line
 
