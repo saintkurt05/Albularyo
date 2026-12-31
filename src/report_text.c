@@ -7,6 +7,10 @@
 #define WIDTH 80
 #define USERS_SHOWN 12
 #define BURSTS_SHOWN 6
+#define SOURCES_SHOWN 10
+#define FILES_SHOWN 8
+#define CLEARED_SHOWN 10
+#define LINES_SHOWN 3
 
 #define RESET "\x1b[0m"
 #define BOLD "\x1b[1m"
@@ -123,6 +127,17 @@ static const char *plural(uint64_t n, const char *one, const char *many)
     return n == 1 ? one : many;
 }
 
+/* "60 seconds", "24 hours": the largest unit that keeps the number whole. */
+static void put_duration(FILE *out, unsigned seconds)
+{
+    if (seconds >= 7200 && seconds % 3600 == 0)
+        fprintf(out, "%u hours", seconds / 3600);
+    else if (seconds >= 120 && seconds % 60 == 0)
+        fprintf(out, "%u minutes", seconds / 60);
+    else
+        fprintf(out, "%u %s", seconds, plural(seconds, "second", "seconds"));
+}
+
 /* ---- Finding ---- */
 
 static void put_diagnosis(const printer *p, const alb_finding *f)
@@ -159,6 +174,17 @@ static void put_users(const printer *p, const alb_finding *f)
     putc('\n', p->out);
 }
 
+/* What the rule calls the periods it found. */
+static const char *spans_name(alb_detection d)
+{
+    switch (d) {
+    case ALB_DETECT_BURST: return "bursts";
+    case ALB_DETECT_SLOW:  return "slow spans";
+    case ALB_DETECT_SPRAY: return "the spray";
+    }
+    return "spans";
+}
+
 static void put_bursts(const printer *p, const alb_finding *f)
 {
     char start[ALB_TIME_MAX], end[ALB_TIME_MAX];
@@ -167,7 +193,7 @@ static void put_bursts(const printer *p, const alb_finding *f)
         const alb_burst *b = &f->bursts[i];
         alb_format_time(b->start, start, sizeof start);
         alb_format_time(b->end, end, sizeof end);
-        put_label(p, i ? "" : "Bursts");
+        put_label(p, i ? "" : f->detection == ALB_DETECT_BURST ? "Bursts" : "Periods");
         fprintf(p->out, "%s to %s, %u %s\n", start, end, b->failures,
                 plural(b->failures, "failure", "failures"));
     }
@@ -179,42 +205,103 @@ static void put_compromise(const printer *p, const alb_finding *f)
 {
     put_label(p, "Compromise");
     if (!f->compromise_suspected) {
-        fputs("No successful login seen from this IP after a burst began\n", p->out);
+        fputs(f->scope == ALB_SCOPE_DISTRIBUTED
+                  ? "A source that got in is listed as its own Aswang finding\n"
+                  : "No password login seen from this source after it began\n",
+              p->out);
         return;
     }
     paint(p, severity_color(ALB_SEV_CRITICAL));
     fputs("SUSPECTED", p->out);
     paint(p, RESET);
-    fputs(": this IP then logged in as ", p->out);
-    put_untrusted(p->out, f->compromised_user);
+    fputs(": this source then logged in as ", p->out);
+    if (f->compromised_user[0])
+        put_untrusted(p->out, f->compromised_user);
+    else
+        fputs("(empty)", p->out);
     putc('\n', p->out);
 }
 
-static void put_facts(const printer *p, const alb_finding *f, unsigned window)
+static void put_sources(const printer *p, const alb_finding *f)
+{
+    if (f->scope == ALB_SCOPE_ADDRESS) {
+        put_label(p, "Source IP");
+        fprintf(p->out, "%s\n", f->ip);
+        return;
+    }
+    if (f->scope == ALB_SCOPE_PREFIX) {
+        put_label(p, "Network");
+        fprintf(p->out, "%s\n", f->ip);
+    }
+    put_label(p, "Sources");
+    fprintf(p->out, "%zu %s\n", f->source_count,
+            plural(f->source_count, "address", "addresses"));
+    for (size_t i = 0; i < f->source_count && i < SOURCES_SHOWN; i++)
+        fprintf(p->out, "|  %-12s%s, %u %s\n", "", f->sources[i].ip,
+                f->sources[i].failures,
+                plural(f->sources[i].failures, "failure", "failures"));
+    if (f->source_count > SOURCES_SHOWN)
+        fprintf(p->out, "|  %-12sand %zu more\n", "", f->source_count - SOURCES_SHOWN);
+}
+
+static void put_detection(const printer *p, const alb_finding *f)
+{
+    put_label(p, "Detected by");
+    switch (f->detection) {
+    case ALB_DETECT_BURST:
+        fprintf(p->out, "burst rule, %u failures within ", f->threshold);
+        break;
+    case ALB_DETECT_SLOW:
+        fprintf(p->out, "slow-burn rule, %u failures within ", f->threshold);
+        break;
+    case ALB_DETECT_SPRAY:
+        fprintf(p->out, "spray rule, %u sources within ", f->threshold);
+        break;
+    }
+    put_duration(p->out, f->window);
+    putc('\n', p->out);
+}
+
+/* Where to start reading. The JSON report has the lines themselves. */
+static void put_lines(const printer *p, const alb_report *r, const alb_finding *f)
+{
+    for (size_t i = 0; i < f->evidence_count && i < LINES_SHOWN; i++) {
+        put_label(p, i ? "" : "First lines");
+        put_untrusted(p->out, r->files[f->evidence[i].file]);
+        fprintf(p->out, ":%lu\n", f->evidence[i].line_no);
+    }
+}
+
+static void put_time(const printer *p, const char *label, int64_t t)
 {
     char stamp[ALB_TIME_MAX];
+    put_label(p, label);
+    alb_format_time(t, stamp, sizeof stamp);
+    fprintf(p->out, "%s\n", stamp);
+}
 
-    put_label(p, "Source IP");
-    fprintf(p->out, "%s\n", f->ip);
+static void put_facts(const printer *p, const alb_report *r, const alb_finding *f)
+{
+    put_sources(p, f);
     put_label(p, "Severity");
     fprintf(p->out, "%s\n", alb_severity_name(f->severity));
+    put_detection(p, f);
     put_label(p, "Failures");
-    fprintf(p->out, "%u in bursts, %u in total\n", f->failures, f->total_failures);
+    fprintf(p->out, "%u in %s, %u in total\n", f->failures,
+            spans_name(f->detection), f->total_failures);
     put_label(p, "Peak rate");
-    fprintf(p->out, "%u within %u %s\n", f->peak_in_window, window,
-            plural(window, "second", "seconds"));
-    put_label(p, "First seen");
-    alb_format_time(f->first_seen, stamp, sizeof stamp);
-    fprintf(p->out, "%s\n", stamp);
-    put_label(p, "Last seen");
-    alb_format_time(f->last_seen, stamp, sizeof stamp);
-    fprintf(p->out, "%s\n", stamp);
+    fprintf(p->out, "%u within ", f->peak_in_window);
+    put_duration(p->out, f->window);
+    putc('\n', p->out);
+    put_time(p, "First seen", f->first_seen);
+    put_time(p, "Last seen", f->last_seen);
     put_users(p, f);
     put_bursts(p, f);
+    put_lines(p, r, f);
     put_compromise(p, f);
 }
 
-static void put_technical(const printer *p, const alb_finding *f, unsigned window)
+static void put_technical(const printer *p, const alb_report *r, const alb_finding *f)
 {
     char title[96];
 
@@ -223,7 +310,7 @@ static void put_technical(const printer *p, const alb_finding *f, unsigned windo
     put_heading(p, CYAN, "TECHNICAL BREAKDOWN", title);
     put_wrapped(p->out, "|  ", "|  ", f->rule->explanation);
     fputs("|\n", p->out);
-    put_facts(p, f, window);
+    put_facts(p, r, f);
     fputs("|\n", p->out);
     put_heading(p, GREEN, "REMEDY", "what to do");
     for (size_t i = 0; f->rule->mitigations[i]; i++) {
@@ -245,12 +332,82 @@ static void put_finding(const printer *p, const alb_report *r, size_t index)
     for (const char *s = alb_severity_name(f->severity); *s; s++)
         putc(*s - 'a' + 'A', p->out);
     paint(p, RESET);
-    fprintf(p->out, "  %s from %s\n", f->rule->creature, f->ip);
+    fprintf(p->out, "  %s from ", f->rule->creature);
+    if (f->scope == ALB_SCOPE_DISTRIBUTED)
+        fprintf(p->out, "%zu addresses\n", f->source_count);
+    else
+        fprintf(p->out, "%s\n", f->ip);
     put_diagnosis(p, f);
-    put_technical(p, f, r->config.window);
+    put_technical(p, r, f);
 }
 
 /* ---- Report ---- */
+
+/* "Logs     ", padded to the column the header values start in. */
+static void put_header_label(const printer *p, const char *label)
+{
+    fprintf(p->out, "%-9s", label);
+}
+
+static void put_files(const printer *p, const alb_report *r)
+{
+    for (size_t i = 0; i < r->file_count && i < FILES_SHOWN; i++) {
+        put_header_label(p, i ? "" : plural(r->file_count, "Log", "Logs"));
+        put_untrusted(p->out, r->files[i]);
+        putc('\n', p->out);
+    }
+    if (r->file_count > FILES_SHOWN)
+        fprintf(p->out, "%-9sand %zu more\n", "", r->file_count - FILES_SHOWN);
+}
+
+static void put_rules(const printer *p, const alb_config *c)
+{
+    put_header_label(p, "Rules");
+    fprintf(p->out, "burst: %u or more failures from one source within ", c->threshold);
+    put_duration(p->out, c->window);
+    putc('\n', p->out);
+
+    put_header_label(p, "");
+    if (c->slow_threshold > 0) {
+        fprintf(p->out, "slow burn: %u or more that name %u or more users within ",
+                c->slow_threshold, c->slow_users);
+        put_duration(p->out, c->slow_window);
+        putc('\n', p->out);
+    } else {
+        fputs("slow burn: off\n", p->out);
+    }
+
+    put_header_label(p, "");
+    if (c->spray_sources > 0) {
+        fprintf(p->out, "spray: %u or more sources sharing usernames within ",
+                c->spray_sources);
+        put_duration(p->out, c->spray_window);
+        putc('\n', p->out);
+    } else {
+        fputs("spray: off\n", p->out);
+    }
+
+    put_header_label(p, "");
+    if (c->typo_limit > 0)
+        fprintf(p->out, "typos: up to %u failures forgiven if the login then succeeds\n",
+                c->typo_limit);
+    else
+        fputs("typos: not forgiven\n", p->out);
+}
+
+/* Addresses that reached the limit but are not reported, so nothing is hidden. */
+static void put_cleared(const printer *p, const alb_report *r)
+{
+    if (r->typo_ip_count == 0)
+        return;
+    put_header_label(p, "Cleared");
+    fprintf(p->out, "%zu %s reached the burst limit with typos before a login:\n",
+            r->typo_ip_count, plural(r->typo_ip_count, "IP", "IPs"));
+    for (size_t i = 0; i < r->typo_ip_count && i < CLEARED_SHOWN; i++)
+        fprintf(p->out, "%-9s%s\n", "", r->typo_ips[i]);
+    if (r->typo_ip_count > CLEARED_SHOWN)
+        fprintf(p->out, "%-9sand %zu more\n", "", r->typo_ip_count - CLEARED_SHOWN);
+}
 
 static void put_header(const printer *p, const alb_report *r)
 {
@@ -259,16 +416,31 @@ static void put_header(const printer *p, const alb_report *r)
     paint(p, RESET);
     fputs("  security log diagnosis\n", p->out);
     put_repeated(p->out, '=', WIDTH);
-    fputs("\nLog      ", p->out);
-    put_untrusted(p->out, r->source ? r->source : "");
-    fprintf(p->out, "\nScanned  %lu %s, %zu unique %s\n", r->lines_total,
+    putc('\n', p->out);
+    put_files(p, r);
+    put_header_label(p, "Scanned");
+    fprintf(p->out, "%lu %s, %zu unique %s\n", r->lines_total,
             plural(r->lines_total, "line", "lines"), r->unique_ips,
             plural(r->unique_ips, "IP", "IPs"));
-    fprintf(p->out, "Logins   %lu failed, %lu accepted\n", r->events_failed,
-            r->events_accepted);
-    fprintf(p->out, "Rule     %u or more failures from one IP within %u %s\n",
-            r->config.threshold, r->config.window,
-            plural(r->config.window, "second", "seconds"));
+    put_header_label(p, "Logins");
+    fprintf(p->out, "%lu failed, %lu accepted", r->events_failed, r->events_accepted);
+    if (r->events_ignored > 0)
+        fprintf(p->out, ", %lu ignored (trusted networks)", r->events_ignored);
+    putc('\n', p->out);
+    put_rules(p, &r->config);
+    put_cleared(p, r);
+}
+
+static const char *clean_message(const alb_report *r)
+{
+    if (r->events_failed + r->events_accepted + r->events_ignored == 0)
+        return "No SSH login events were recognized, so check that this is an "
+               "sshd auth log.";
+    if (r->events_failed + r->events_accepted == 0)
+        return "Every login came from a trusted network, so there was nothing "
+               "to judge.";
+    return "No source reached the limits above. Attacks that stay below them, "
+           "such as slow guessing of one account, are not reported.";
 }
 
 static void put_clean(const printer *p, const alb_report *r)
@@ -278,14 +450,7 @@ static void put_clean(const printer *p, const alb_report *r)
     fputs("All quiet. No creature is sitting in your trees.", p->out);
     paint(p, RESET);
     putc('\n', p->out);
-    if (r->events_failed + r->events_accepted == 0)
-        put_wrapped(p->out, "", "",
-                    "No SSH login events were recognized, so check that this is "
-                    "an sshd auth log.");
-    else
-        put_wrapped(p->out, "", "",
-                    "No IP reached the brute-force threshold. Slower attacks can "
-                    "stay below it; try a larger --window to look for them.");
+    put_wrapped(p->out, "", "", clean_message(r));
 }
 
 alb_status alb_report_write_text(const alb_report *r, FILE *out, bool color)

@@ -8,6 +8,8 @@ Bug reports, new log samples, folklore corrections and code are all welcome.
 2. Add a test for any behavior you change.
 3. If detection results change, run `make bench` and `make readme` so the published numbers match the
    code. Do not edit the benchmark figures by hand.
+4. If you change `src/` or `wasm/`, run `make wasm` so the browser scanner matches the command line.
+   This is the only step that needs [Emscripten](https://emscripten.org/).
 
 ## Code
 
@@ -15,6 +17,8 @@ Bug reports, new log samples, folklore corrections and code are all welcome.
 - Compile without warnings under the flags in the `Makefile`.
 - Treat every byte of a log line as attacker-controlled. Bound every copy, and never print log text
   without going through the existing escaping code.
+- Do not move a default limit to improve the benchmark score, and keep test addresses, names and files
+  out of the rules.
 - The public API is `src/albularyo.h`. The JSON format is documented in
   [docs/json-schema.md](docs/json-schema.md). A breaking change to it needs a new `schema_version`.
 
@@ -29,5 +33,6 @@ it gets wrong.
 
 The creatures come from living traditions that differ between regions and families. If a description
 is wrong or flattens something you know well, please open an issue and say which region or source your
-version comes from. To propose a new creature, follow the steps in
+version comes from. Some of these names are used to accuse real people. Use them for traffic and
+account behavior, never for a person. To propose a new creature, follow the steps in
 [docs/bestiary.md](docs/bestiary.md#adding-a-creature).

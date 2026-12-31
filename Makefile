@@ -16,12 +16,13 @@ ALL_LDFLAGS  = $(LDFLAGS) $(SANITIZE)
 
 LIB_SRC := $(filter-out src/main.c,$(wildcard src/*.c))
 LIB_OBJ := $(LIB_SRC:src/%.c=$(BUILD)/%.o)
+TESTS   := $(BUILD)/test_albularyo $(BUILD)/test_detection $(BUILD)/test_hostile
 SAN_FLAGS = -fsanitize=address,undefined -fno-sanitize-recover=all \
             -fno-omit-frame-pointer
 
 .DELETE_ON_ERROR:
-.PHONY: all test bench dataset demo readme check sanitize sanitize-run serve \
-        clean help
+.PHONY: all test bench dataset demo readme check sanitize sanitize-run wasm \
+        serve clean help
 
 all: $(BIN)
 
@@ -34,14 +35,15 @@ $(BUILD)/%.o: src/%.c Makefile | $(BUILD)
 $(BUILD)/%.o: tests/%.c Makefile | $(BUILD)
 	$(CC) $(ALL_CPPFLAGS) $(ALL_CFLAGS) -MMD -MP -c -o $@ $<
 
-$(BUILD)/test_albularyo $(BUILD)/benchmark: $(BUILD)/%: $(BUILD)/%.o $(LIB_OBJ)
+$(TESTS) $(BUILD)/benchmark: $(BUILD)/%: $(BUILD)/%.o $(LIB_OBJ)
 	$(CC) $(ALL_CFLAGS) -o $@ $^ $(ALL_LDFLAGS)
 
 $(BUILD):
 	mkdir -p $@
 
-test: $(BUILD)/test_albularyo
-	$(BUILD)/test_albularyo
+test: $(BIN) $(TESTS)
+	@for t in $(TESTS); do echo "== $$t"; $$t || exit 1; done
+	sh tests/test_cli.sh $(BIN)
 
 bench: $(BUILD)/benchmark
 	@mkdir -p web/data docs
@@ -68,12 +70,30 @@ sanitize:
 	$(MAKE) BUILD=build/sanitize BIN=build/sanitize/albularyo OPT="-O1 -g" \
 	  SANITIZE="$(SAN_FLAGS)" sanitize-run
 
-sanitize-run: $(BIN) $(BUILD)/test_albularyo
-	$(BUILD)/test_albularyo
+# The second pass reads all samples as one log, the way rotated files are.
+sanitize-run: test
 	@for log in samples/*.log; do \
 	  echo "sanitize: $$log"; \
 	  ./$(BIN) --year 2026 --json $(BUILD)/report.json "$$log" > /dev/null || exit 1; \
 	done
+	@echo "sanitize: all samples as one log"
+	@./$(BIN) --year 2026 --json $(BUILD)/report.json samples/*.log > /dev/null
+
+# The in-browser scanner: the same command line tool as WebAssembly, in one
+# file so that it also loads from file://. The result is committed, so only
+# people who change src/ or wasm/ need Emscripten. DYNAMIC_EXECUTION=0 keeps
+# eval out, which the page's Content Security Policy forbids.
+EMCC ?= emcc
+WASM_FLAGS = -std=c11 -Wall -Wextra -Werror -O2 -sMODULARIZE \
+             -sEXPORT_NAME=AlbularyoEngine -sENVIRONMENT=web -sSINGLE_FILE \
+             -sSINGLE_FILE_BINARY_ENCODE=0 \
+             -sDYNAMIC_EXECUTION=0 -sINVOKE_RUN=0 -sEXIT_RUNTIME=1 \
+             -sFORCE_FILESYSTEM -sEXPORTED_RUNTIME_METHODS=callMain,FS \
+             -sALLOW_MEMORY_GROWTH -sMAXIMUM_MEMORY=4GB -sSTACK_SIZE=1MB
+
+wasm:
+	$(EMCC) $(ALL_CPPFLAGS) $(WASM_FLAGS) --extern-post-js wasm/scan.js \
+	  -o web/js/engine.js $(wildcard src/*.c)
 
 serve:
 	$(PYTHON) -m http.server 8000 --bind 127.0.0.1 --directory web
@@ -83,13 +103,14 @@ clean:
 
 help:
 	@echo "make           build ./albularyo"
-	@echo "make test      run the C unit tests"
+	@echo "make test      run the unit, detection, hostile-input and CLI tests"
 	@echo "make bench     measure accuracy on the labeled logs in samples/"
 	@echo "make check     test + bench"
-	@echo "make sanitize  tests and sample logs under ASan and UBSan"
+	@echo "make sanitize  the same tests, and the sample logs, under ASan and UBSan"
 	@echo "make demo      refresh the data shown by the web UI"
 	@echo "make dataset   regenerate the synthetic logs"
 	@echo "make readme    embed the latest metrics in README.md"
+	@echo "make wasm      rebuild the browser scanner (needs Emscripten)"
 	@echo "make serve     serve the web UI on http://localhost:8000"
 	@echo "make clean     remove build outputs"
 

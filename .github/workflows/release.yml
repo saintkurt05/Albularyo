@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build (${{ matrix.os }})
+    strategy:
+      matrix:
+        include:
+          # Static, so the binary does not depend on the glibc of the target.
+          - os: ubuntu-latest
+            ldflags: -static
+          - os: macos-latest
+            ldflags: ""
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      # Without this the macOS binary only runs on the runner's own version.
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the tag matches ALB_VERSION
+        run: |
+          version=$(sed -n 's/^#define ALB_VERSION "\(.*\)"$/\1/p' src/albularyo.h)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match ALB_VERSION $version"
+            exit 1
+          fi
+      - name: Unit tests and accuracy benchmark
+        run: make check
+      - name: Tests and sample logs under ASan and UBSan
+        run: make sanitize
+      - name: Build and package
+        id: package
+        env:
+          RELEASE_LDFLAGS: ${{ matrix.ldflags }}
+        run: |
+          make BUILD=build/release BIN=build/release/albularyo LDFLAGS="$RELEASE_LDFLAGS"
+          os=$(uname -s | sed 's/Darwin/macos/; s/Linux/linux/')
+          name="albularyo-${GITHUB_REF_NAME#v}-$os-$(uname -m)"
+          mkdir -p "dist/$name"
+          # The docs as tagged, not as the benchmark run above rewrote them.
+          git archive HEAD README.md LICENSE docs | tar -xf - -C "dist/$name"
+          cp build/release/albularyo "dist/$name/"
+          "dist/$name/albularyo" --version
+          "dist/$name/albularyo" --quiet --year 2026 samples/demo.log
+          tar -czf "dist/$name.tar.gz" -C dist "$name"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: dist/${{ steps.package.outputs.name }}.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish one release with every archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd dist
+          sha256sum -- *.tar.gz | tee SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "Albularyo $GITHUB_REF_NAME" -- *.tar.gz SHA256SUMS

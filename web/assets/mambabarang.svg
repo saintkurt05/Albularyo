@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Mambabarang, a hooded figure whose raised hands send a swarm of beetles down on a small house">
+<defs>
+<g id="b" stroke="#000" stroke-linejoin="miter">
+<path d="M-17 -10L-32 -18M-18 2H-35M-15 13L-29 24M17 -10L32 -18M18 2H35M15 13L29 24M-6 -24L-14 -37M6 -24L14 -37" fill="none" stroke-width="5"/>
+<path d="M-18 -8Q0 -24 18 -8L16 18L0 30L-16 18Z" fill="#E0457A" stroke-width="6"/>
+<path d="M-11 -14L-8 -27H8L11 -14Q0 -20 -11 -14Z" fill="#000" stroke-width="4"/><path d="M0 -16V28" fill="none" stroke-width="5"/>
+<path d="M-11 2h5v6h-5zM6 2h5v6h-5z" fill="#F4FF4A" stroke="none"/>
+</g>
+</defs>
+<g stroke-linejoin="miter" stroke-linecap="butt">
+<rect width="600" height="600" fill="#FF78A5"/>
+<circle cx="300" cy="196" r="184" fill="#F4FF4A" stroke="#000" stroke-width="8"/>
+<path d="M150 150h30v16h-30zM424 110h28v16h-28zM440 250h22v14h-22z" fill="#C9D91F"/>
+<path d="M-10 -10H76L60 90L82 180L52 270L70 360L30 470L-10 480Z" fill="#4A30B8" stroke="#000" stroke-width="9"/>
+<path d="M610 -10H528L540 80L516 176L548 262L530 356L572 468L610 480Z" fill="#4A30B8" stroke="#000" stroke-width="9"/>
+<path d="M22 0L14 110L34 220L10 340M578 0L586 120L564 230L590 350" fill="none" stroke="#000" stroke-width="7"/>
+<path d="M300 40L346 62L384 118L398 190L460 214L512 172L532 206L486 290L424 316L448 420L300 452L152 420L176 316L114 290L68 206L88 172L140 214L202 190L216 118L254 62Z" fill="#2C1F55" stroke="#000" stroke-width="9"/>
+<path d="M300 40L332 14L346 62" fill="#2C1F55" stroke="#000" stroke-width="8"/>
+<path d="M300 84Q358 106 354 184Q340 238 300 250Q260 238 246 184Q242 106 300 84Z" fill="#000" stroke="#7C5CFF" stroke-width="7"/>
+<path d="M264 156L292 172L288 190L266 184ZM336 156L308 172L312 190L334 184Z" fill="#B4F03C"/>
+<path d="M280 214h8v10h-8zM296 218h8v10h-8zM312 214h8v10h-8z" fill="#7C5CFF"/>
+<path d="M216 210l-12 100M384 210l12 100M252 270l-10 90M348 270l10 90" fill="none" stroke="#7C5CFF" stroke-width="6"/>
+<path d="M264 258L300 276L336 258L330 288L300 304L270 288Z" fill="#B4F03C" stroke="#000" stroke-width="7"/>
+<path d="M288 302h24v26h-24z" fill="#FAFAFA" stroke="#000" stroke-width="6"/>
+<path d="M66 212L46 176L58 170L68 184L66 144L80 142L86 180L98 146L111 150L104 188L122 172L130 182L112 214L92 226Z" fill="#8F7BE8" stroke="#000" stroke-width="7"/>
+<path d="M534 212L554 176L542 170L532 184L534 144L520 142L514 180L502 146L489 150L496 188L478 172L470 182L488 214L508 226Z" fill="#8F7BE8" stroke="#000" stroke-width="7"/>
+<path d="M88 226Q90 320 120 372T226 480M512 226Q510 320 480 372T374 480M96 222Q150 330 200 366T288 470M504 222Q450 330 400 366T312 470" fill="none" stroke="#000" stroke-width="5" stroke-dasharray="14 9"/>
+<path d="M-10 540L120 516L300 528L480 516L610 540V610H-10Z" fill="#B4F03C" stroke="#000" stroke-width="8"/>
+<path d="M246 512H354V584H246Z" fill="#FAFAFA" stroke="#000" stroke-width="8"/>
+<path d="M226 518L264 466H336L374 518Z" fill="#7C5CFF" stroke="#000" stroke-width="8"/>
+<path d="M288 540h26v44h-26z" fill="#F4FF4A" stroke="#000" stroke-width="7"/>
+<use href="#b" transform="translate(92 300) rotate(160)"/>
+<use href="#b" transform="translate(508 300) rotate(200)"/>
+<use href="#b" transform="translate(172 352) rotate(146) scale(.9)"/>
+<use href="#b" transform="translate(428 352) rotate(214) scale(.9)"/>
+<use href="#b" transform="translate(110 394) rotate(140) scale(1.05)"/>
+<use href="#b" transform="translate(490 394) rotate(220) scale(1.05)"/>
+<use href="#b" transform="translate(236 404) rotate(160) scale(.85)"/>
+<use href="#b" transform="translate(364 404) rotate(200) scale(.85)"/>
+<use href="#b" transform="translate(300 380) rotate(180) scale(.8)"/>
+<use href="#b" transform="translate(172 462) rotate(124)"/>
+<use href="#b" transform="translate(428 462) rotate(236)"/>
+<use href="#b" transform="translate(300 440) rotate(180) scale(.75)"/>
+<use href="#b" transform="translate(66 484) rotate(112) scale(.95)"/>
+<use href="#b" transform="translate(534 484) rotate(248) scale(.95)"/>
+<use href="#b" transform="translate(178 552) rotate(88) scale(.95)"/>
+<use href="#b" transform="translate(422 552) rotate(272) scale(.95)"/>
+</g>
+</svg>

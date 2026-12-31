@@ -82,23 +82,35 @@ static int64_t days_from_civil(int64_t y, int m, int d)
     return era * 146097 + doe - 719468;
 }
 
-void alb_format_time(int64_t t, char *buf, size_t len)
+int64_t alb_civil_time(int year, int month, int day, int seconds)
 {
-    int64_t days = t / SECONDS_PER_DAY;
-    int64_t secs = t % SECONDS_PER_DAY;
-    if (secs < 0) {
-        secs += SECONDS_PER_DAY;
-        days--;
-    }
+    return days_from_civil(year, month, day) * SECONDS_PER_DAY + seconds;
+}
+
+/* The inverse of days_from_civil. */
+static void civil_from_days(int64_t days, int64_t *y, int64_t *m, int64_t *d)
+{
     days += 719468;
     int64_t era = (days >= 0 ? days : days - 146096) / 146097;
     int64_t doe = days - era * 146097;
     int64_t yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
     int64_t doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
     int64_t mp = (5 * doy + 2) / 153;
-    int64_t day = doy - (153 * mp + 2) / 5 + 1;
-    int64_t month = mp < 10 ? mp + 3 : mp - 9;
-    int64_t year = yoe + era * 400 + (month <= 2 ? 1 : 0);
+    *d = doy - (153 * mp + 2) / 5 + 1;
+    *m = mp < 10 ? mp + 3 : mp - 9;
+    *y = yoe + era * 400 + (*m <= 2 ? 1 : 0);
+}
+
+void alb_format_time(int64_t t, char *buf, size_t len)
+{
+    int64_t days = t / SECONDS_PER_DAY;
+    int64_t secs = t % SECONDS_PER_DAY;
+    int64_t year, month, day;
+    if (secs < 0) {
+        secs += SECONDS_PER_DAY;
+        days--;
+    }
+    civil_from_days(days, &year, &month, &day);
 
     snprintf(buf, len, "%04lld-%02lld-%02lldT%02lld:%02lld:%02lld",
              (long long)year, (long long)month, (long long)day,
@@ -124,8 +136,45 @@ static bool scan_clock(const char **p, int *seconds)
     return true;
 }
 
+/* How to complete a stamp that has no year. */
+typedef struct {
+    bool infer;     /* use the latest year that does not pass `latest` */
+    int year;       /* used when not inferring */
+    int64_t latest;
+} year_rule;
+
+/* Leap years are at most this far apart (1896 to 1904). */
+#define LEAP_GAP_MAX 8
+
+static bool resolve_date(const year_rule *rule, int month, int day, int seconds,
+                         int64_t *time)
+{
+    if (!rule->infer) {
+        *time = alb_civil_time(rule->year, month, day, seconds);
+        return valid_date(rule->year, month, day);
+    }
+    /* A file's date can be anything; stay within four-digit years. */
+    int64_t latest = rule->latest;
+    int64_t oldest = alb_civil_time(LEAP_GAP_MAX + 1, 1, 1, 0);
+    int64_t newest = alb_civil_time(9999, 12, 31, SECONDS_PER_DAY - 1);
+    latest = latest < oldest ? oldest : latest > newest ? newest : latest;
+
+    int64_t this_year, m, d;
+    civil_from_days(latest / SECONDS_PER_DAY - (latest % SECONDS_PER_DAY < 0),
+                    &this_year, &m, &d);
+    for (int back = 0; back <= LEAP_GAP_MAX; back++) {
+        int year = (int)this_year - back;
+        if (!valid_date(year, month, day))
+            continue; /* Feb 29, or a day that never exists */
+        *time = alb_civil_time(year, month, day, seconds);
+        if (*time <= latest)
+            return true;
+    }
+    return false;
+}
+
 /* "Mar  2 03:14:01 " */
-static bool scan_syslog_time(const char **p, int year, int64_t *time)
+static bool scan_syslog_time(const char **p, const year_rule *rule, int64_t *time)
 {
     static const char names[] = "JanFebMarAprMayJunJulAugSepOctNovDec";
     int month = 0, day, seconds;
@@ -145,10 +194,7 @@ static bool scan_syslog_time(const char **p, int year, int64_t *time)
         return false;
     if (!skip_text(p, " ") || !scan_clock(p, &seconds) || !skip_text(p, " "))
         return false;
-    if (!valid_date(year, month, day))
-        return false;
-    *time = days_from_civil(year, month, day) * SECONDS_PER_DAY + seconds;
-    return true;
+    return resolve_date(rule, month, day, seconds, time);
 }
 
 /* "Z", "+08:00", "+0800" or nothing (time as written). */
@@ -201,11 +247,11 @@ static bool scan_iso_time(const char **p, int64_t *time)
 static bool scan_sshd_tag(const char **p)
 {
     unsigned pid;
-    size_t host = strcspn(*p, " ");
+    size_t name_len = strcspn(*p, " ");
 
-    if (host == 0)
+    if (name_len == 0)
         return false;
-    *p += host;
+    *p += name_len;
     if (!skip_text(p, " sshd"))
         return false;
     (void)skip_text(p, "-session");
@@ -215,15 +261,18 @@ static bool scan_sshd_tag(const char **p)
 
 /* The event kind sits at the very start of the message. Searching further
  * would let a crafted username forge events. */
-static alb_event_type scan_kind(const char **p)
+static alb_event_type scan_kind(const char **p, bool *by_key)
 {
+    *by_key = false;
     if (skip_text(p, "Failed password for ") ||
         skip_text(p, "Failed keyboard-interactive/pam for ")) {
         (void)skip_text(p, "invalid user ");
         return ALB_EVENT_FAILED;
     }
     if (skip_text(p, "Accepted ")) {
-        *p += strcspn(*p, " "); /* password, publickey, ... */
+        const char *method = *p; /* password, publickey, ... */
+        *p += strcspn(*p, " ");
+        *by_key = strncmp(method, "publickey ", 10) == 0;
         if (skip_text(p, " for "))
             return ALB_EVENT_ACCEPTED;
     }
@@ -231,11 +280,14 @@ static alb_event_type scan_kind(const char **p)
 }
 
 /* Validate an address and store its canonical form, so that different
- * spellings of one IPv6 address are counted together. */
+ * spellings of one address are counted together. A server listening on IPv6
+ * can log an IPv4 client as ::ffff:a.b.c.d; that is stored as a.b.c.d. */
 static bool parse_ip(const char *s, size_t len, char out[ALB_IP_MAX])
 {
+    static const unsigned char mapped[12] = {[10] = 0xFF, [11] = 0xFF};
     char text[ALB_IP_MAX];
     unsigned char addr[sizeof(struct in6_addr)];
+    const unsigned char *start = addr;
 
     const char *zone = memchr(s, '%', len); /* fe80::1%eth0 */
     if (zone)
@@ -246,8 +298,13 @@ static bool parse_ip(const char *s, size_t len, char out[ALB_IP_MAX])
     text[len] = '\0';
 
     int family = strchr(text, ':') ? AF_INET6 : AF_INET;
-    return inet_pton(family, text, addr) == 1 &&
-           inet_ntop(family, addr, out, ALB_IP_MAX) != NULL;
+    if (inet_pton(family, text, addr) != 1)
+        return false;
+    if (family == AF_INET6 && memcmp(addr, mapped, sizeof mapped) == 0) {
+        family = AF_INET;
+        start = addr + sizeof mapped;
+    }
+    return inet_ntop(family, start, out, ALB_IP_MAX) != NULL;
 }
 
 /* Does s start with " from <word> port <N>"? Reports where the word is. */
@@ -300,19 +357,29 @@ static bool scan_repeat(const char **p, unsigned *repeat)
            skip_text(p, " times: [ ");
 }
 
-bool alb_parse_line(const char *line, int year, alb_event *ev)
+static bool parse_line(const char *line, const year_rule *rule, alb_event *ev)
 {
     const char *p = line;
     alb_event parsed = {.type = ALB_EVENT_NONE};
 
     memset(ev, 0, sizeof *ev);
     bool stamped = is_digit(*p) ? scan_iso_time(&p, &parsed.time)
-                                : scan_syslog_time(&p, year, &parsed.time);
+                                : scan_syslog_time(&p, rule, &parsed.time);
     if (!stamped || !scan_sshd_tag(&p) || !scan_repeat(&p, &parsed.repeat))
         return false;
-    parsed.type = scan_kind(&p);
+    parsed.type = scan_kind(&p, &parsed.by_key);
     if (parsed.type == ALB_EVENT_NONE || !scan_user_and_ip(p, &parsed))
         return false;
     *ev = parsed;
     return true;
+}
+
+bool alb_parse_line(const char *line, int year, alb_event *ev)
+{
+    return parse_line(line, &(year_rule){.year = year}, ev);
+}
+
+bool alb_parse_line_before(const char *line, int64_t latest, alb_event *ev)
+{
+    return parse_line(line, &(year_rule){.infer = true, .latest = latest}, ev);
 }
