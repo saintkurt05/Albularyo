@@ -1,8 +1,9 @@
 /*
  * benchmark.c - score Albularyo against the labeled logs in samples/.
  *
- * One case is one (file, IP) row of labels.csv. A case is "flagged" when the
- * report has a finding for that IP. Misses and false alarms are results, not
+ * One case is one (file, IP) row of labels.csv. A case is "flagged" when any
+ * finding, be it for an address, a /64 or a distributed spray, lists that IP
+ * among its sources. Misses and false alarms are results, not
  * errors: the exit status is nonzero only when the benchmark could not run.
  */
 #include "../src/albularyo.h"
@@ -175,6 +176,25 @@ static test_case *lookup(case_list *l, const char *file, const char *ip)
     return NULL;
 }
 
+/* Mark every source of one finding. */
+static void flag_sources(case_list *l, const char *file, const alb_finding *d)
+{
+    unsigned long expected = 0;
+
+    for (size_t i = 0; i < d->source_count; i++) {
+        test_case *c = lookup(l, file, d->sources[i].ip);
+        if (!c)
+            die("%s: flagged address %s has no label", file, d->sources[i].ip);
+        c->flagged = true;
+        expected += c->failures;
+    }
+    /* A detection built on miscounted lines is not a clean result. */
+    if (d->total_failures != expected)
+        fprintf(stderr, "benchmark: warning: %s %s: counted %u failures, "
+                "dataset has %lu\n", file, *d->ip ? d->ip : "(distributed)",
+                d->total_failures, expected);
+}
+
 /* Fill in `flagged` for every case. Returns the number of files analyzed. */
 static unsigned run(case_list *l, const char *dir, const alb_config *cfg)
 {
@@ -192,17 +212,8 @@ static unsigned run(case_list *l, const char *dir, const alb_config *cfg)
         alb_status st = alb_analyze_file(path, cfg, &r);
         if (st != ALB_OK)
             die("cannot analyze %s (status %d)", path, (int)st);
-        for (size_t k = 0; k < r.finding_count; k++) {
-            const alb_finding *d = &r.findings[k];
-            test_case *c = lookup(l, file, d->ip);
-            if (!c)
-                die("%s: flagged address %s has no label", file, d->ip);
-            /* A detection built on miscounted lines is not a clean result. */
-            if (d->total_failures != c->failures)
-                fprintf(stderr, "benchmark: warning: %s %s: counted %u failures, "
-                        "dataset has %lu\n", file, d->ip, d->total_failures, c->failures);
-            c->flagged = true;
-        }
+        for (size_t k = 0; k < r.finding_count; k++)
+            flag_sources(l, file, &r.findings[k]);
         alb_report_free(&r);
         free(path);
         files++;
@@ -260,12 +271,36 @@ static void print_errors(const case_list *l, bool misses)
     }
 }
 
+/* The rules in words, one per line. A rule that is off is said to be off: its
+ * absence explains the numbers too. */
+static void write_rules(FILE *f, const alb_config *cfg, const char *before)
+{
+    fprintf(f, "%sBurst: %u failures in %u seconds from one address or IPv6 /64\n",
+            before, cfg->threshold, cfg->window);
+    if (cfg->slow_threshold)
+        fprintf(f, "%sSlow: %u failures in %u seconds that name at least %u usernames\n",
+                before, cfg->slow_threshold, cfg->slow_window, cfg->slow_users);
+    else
+        fprintf(f, "%sSlow: off\n", before);
+    if (cfg->spray_sources)
+        fprintf(f, "%sSpray: %u addresses in %u seconds that try the same usernames\n",
+                before, cfg->spray_sources, cfg->spray_window);
+    else
+        fprintf(f, "%sSpray: off\n", before);
+    if (cfg->typo_limit)
+        fprintf(f, "%sForgiven: up to %u failures that end in a login by the same user "
+                "within %u seconds\n", before, cfg->typo_limit, cfg->window);
+    else
+        fprintf(f, "%sForgiven: nothing\n", before);
+}
+
 static void print_table(const case_list *l, const alb_config *cfg,
                         unsigned files, score s)
 {
     char a[32], b[32], c[32];
 
-    printf("Albularyo benchmark: %u failures in %u s\n", cfg->threshold, cfg->window);
+    puts("Albularyo benchmark");
+    write_rules(stdout, cfg, "  ");
     printf("%zu labeled (file, IP) cases in %u files: %u attack, %u benign\n\n",
            l->len, files, s.tp + s.fn, s.fp + s.tn);
     printf("  Caught  (TP) %4u    Missed        (FN) %4u\n", s.tp, s.fn);
@@ -314,8 +349,15 @@ static void write_json(const char *path, const case_list *l,
     FILE *f = open_out(path);
 
     fprintf(f, "{\n  \"schema_version\": %d,\n  \"threshold\": %u,\n"
-            "  \"window_seconds\": %u,\n  \"files\": %u,\n  \"cases\": %zu,\n",
-            ALB_SCHEMA_VERSION, cfg->threshold, cfg->window, files, l->len);
+            "  \"window_seconds\": %u,\n",
+            ALB_SCHEMA_VERSION, cfg->threshold, cfg->window);
+    fprintf(f, "  \"config\": {\n    \"threshold\": %u,\n    \"window_seconds\": %u,\n"
+            "    \"slow_threshold\": %u,\n    \"slow_window_seconds\": %u,\n"
+            "    \"slow_users\": %u,\n    \"spray_sources\": %u,\n"
+            "    \"spray_window_seconds\": %u,\n    \"typo_limit\": %u\n  },\n",
+            cfg->threshold, cfg->window, cfg->slow_threshold, cfg->slow_window,
+            cfg->slow_users, cfg->spray_sources, cfg->spray_window, cfg->typo_limit);
+    fprintf(f, "  \"files\": %u,\n  \"cases\": %zu,\n", files, l->len);
     fprintf(f, "  \"tp\": %u,\n  \"fn\": %u,\n  \"fp\": %u,\n  \"tn\": %u,\n",
             s.tp, s.fn, s.fp, s.tn);
     fprintf(f, "  \"precision\": %s,\n  \"recall\": %s,\n  \"f1\": %s,\n",
@@ -353,15 +395,70 @@ static void write_json(const char *path, const case_list *l,
     close_out(f, path);
 }
 
-static void write_markdown(const char *path, const case_list *l,
+/* ---- Sweeps: what other limits would have done ---- */
+
+typedef struct {
+    const char *title, *first, *second;
+    size_t a, b; /* the two limits that vary, as offsets into alb_config */
+    unsigned combos[12][2]; /* ends at the first zero */
+} sweep_table;
+
+#define FIELD(name) offsetof(alb_config, name)
+
+static const sweep_table sweeps[] = {
+    {"Burst rule", "Threshold", "Window", FIELD(threshold), FIELD(window),
+     {{3, 60}, {4, 60}, {5, 60}, {8, 60}, {10, 60},
+      {5, 30}, {5, 120}, {5, 300}, {5, 600}, {5, 1800}, {10, 1800}}},
+    {"Slow rule: failures", "Failures", "Window", FIELD(slow_threshold), FIELD(slow_window),
+     {{10, 86400}, {15, 86400}, {20, 86400}, {30, 86400}, {15, 3600}, {15, 21600}}},
+    {"Slow rule: usernames", "Failures", "Usernames", FIELD(slow_threshold), FIELD(slow_users),
+     {{15, 1}, {15, 2}, {15, 3}, {15, 5}, {15, 8}}},
+    {"Spray rule", "Sources", "Window", FIELD(spray_sources), FIELD(spray_window),
+     {{3, 21600}, {5, 21600}, {8, 21600}, {12, 21600}, {20, 21600}, {8, 3600}, {8, 86400}}},
+};
+
+static void set_limit(alb_config *cfg, size_t offset, unsigned value)
+{
+    memcpy((char *)cfg + offset, &value, sizeof value);
+}
+
+/* Leaves the results of the last combination in l. */
+static void write_sweeps(FILE *f, case_list *l, const char *dir,
+                         const alb_config *base, bool markdown)
+{
+    for (size_t t = 0; t < sizeof sweeps / sizeof sweeps[0]; t++) {
+        const sweep_table *w = &sweeps[t];
+        fprintf(f, markdown ? "\n%s\n\n" : "\n  %s\n", w->title);
+        fprintf(f, markdown ? "| %s | %s | %s | %s | %s | %s | %s | %s |\n"
+                              "|---:|---:|---:|---:|---:|---:|---:|---:|\n"
+                            : "  %9s %9s %5s %5s %5s %5s %10s %8s\n",
+                w->first, w->second, "TP", "FN", "FP", "TN", "Precision", "Recall");
+        for (size_t i = 0; i < 12 && w->combos[i][0]; i++) {
+            char a[32], b[32];
+            alb_config cfg = *base;
+            set_limit(&cfg, w->a, w->combos[i][0]);
+            set_limit(&cfg, w->b, w->combos[i][1]);
+            run(l, dir, &cfg);
+            score s = tally(l);
+            fprintf(f, markdown ? "| %u | %u | %u | %u | %u | %u | %s | %s |\n"
+                                : "  %9u %9u %5u %5u %5u %5u %10s %8s\n",
+                    w->combos[i][0], w->combos[i][1], s.tp, s.fn, s.fp, s.tn,
+                    ratio(a, PRECISION(s), true, "n/a"),
+                    ratio(b, RECALL(s), true, "n/a"));
+        }
+    }
+}
+
+static void write_markdown(const char *path, case_list *l, const char *dir,
                            const alb_config *cfg, unsigned files, score s)
 {
     char a[32], b[32], c[32];
     FILE *f = open_out(path);
 
-    fprintf(f, "Rule: %u failures in %u seconds. %zu labeled (file, IP) cases in %u "
-            "synthetic logs: %u attack, %u benign.\n\n", cfg->threshold, cfg->window,
+    fprintf(f, "%zu labeled (file, IP) cases in %u synthetic logs: %u attack, %u benign.\n\n",
             l->len, files, s.tp + s.fn, s.fp + s.tn);
+    write_rules(f, cfg, "- ");
+    fputc('\n', f);
     fputs("| Caught (TP) | Missed (FN) | False alarms (FP) | Cleared (TN) | Precision | Recall | F1 |\n"
           "|---:|---:|---:|---:|---:|---:|---:|\n", f);
     fprintf(f, "| %u | %u | %u | %u | %s | %s | %s |\n\n", s.tp, s.fn, s.fp, s.tn,
@@ -400,29 +497,14 @@ static void write_markdown(const char *path, const case_list *l,
             }
         fputs("\n</details>\n", f);
     }
+
+    /* Last, because it overwrites the results in l. */
+    fputs("\n<details>\n<summary>What other limits would have done</summary>\n\n"
+          "Windows are in seconds. For information: the defaults were set before these "
+          "tables existed\nand are not chosen from them.\n", f);
+    write_sweeps(f, l, dir, cfg, true);
+    fputs("\n</details>\n", f);
     close_out(f, path);
-}
-
-static void sweep(case_list *l, const char *dir, alb_config cfg)
-{
-    static const unsigned combos[][2] = {
-        {3, 60}, {4, 60}, {5, 60}, {8, 60}, {10, 60},
-        {5, 30}, {5, 120}, {5, 300}, {5, 600}, {5, 1800}, {10, 1800},
-    };
-
-    printf("\nSweep (for information; the defaults are not chosen from it)\n");
-    printf("  %9s %8s %5s %5s %5s %5s %10s %8s\n", "Threshold", "Window",
-           "TP", "FN", "FP", "TN", "Precision", "Recall");
-    for (size_t i = 0; i < sizeof combos / sizeof combos[0]; i++) {
-        char a[32], b[32];
-        cfg.threshold = combos[i][0];
-        cfg.window = combos[i][1];
-        run(l, dir, &cfg);
-        score s = tally(l);
-        printf("  %9u %7us %5u %5u %5u %5u %10s %8s\n", cfg.threshold, cfg.window,
-               s.tp, s.fn, s.fp, s.tn, ratio(a, PRECISION(s), true, "n/a"),
-               ratio(b, RECALL(s), true, "n/a"));
-    }
 }
 
 /* ---- Command line ---- */
@@ -485,9 +567,11 @@ int main(int argc, char **argv)
     if (json)
         write_json(json, &cases, &cfg, files, s);
     if (markdown)
-        write_markdown(markdown, &cases, &cfg, files, s);
-    if (want_sweep)
-        sweep(&cases, dir, cfg);
+        write_markdown(markdown, &cases, dir, &cfg, files, s);
+    if (want_sweep) {
+        puts("\nSweeps (for information; the defaults are not chosen from them)");
+        write_sweeps(stdout, &cases, dir, &cfg, false);
+    }
 
     for (size_t i = 0; i < cases.len; i++)
         free(cases.v[i].row);

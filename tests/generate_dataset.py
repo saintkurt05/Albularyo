@@ -450,10 +450,15 @@ def demo():
     log.guess(hms(12, 58), "2001:db8:bad::1337", 21, 6, users=["root", "git", "deploy"])
     log.guess(hms(18, 41), "203.0.113.201", 8, 7, users=["pi", "admin"])
     log.guess(hms(20, 15), "198.51.100.180", 11, 6, users=["postgres", "oracle", "mysql"])
-    log.guess(hms(5), "192.0.2.90", 20, 600)  # low and slow: the rule misses it
+    log.guess(hms(5), "192.0.2.90", 20, 600)  # low and slow
     for ip in ("203.0.113.77", "198.51.100.23", "192.0.2.146", "2001:db8:bad::1337",
                "203.0.113.201", "198.51.100.180", "192.0.2.90"):
         log.attack(ip, "demo", "demo attacker")
+    for i in range(12):  # a botnet that shares one list of staff names
+        ip = f"{('192.0.2', '198.51.100', '203.0.113')[i % 3]}.{41 + 9 * i}"
+        for _ in range(log.rng.randrange(2, 4)):
+            log.fail(log.rng.randrange(hms(15), hms(18)), ip, log.rng.choice(STAFF[:6]))
+        log.attack(ip, "demo", "demo botnet member")
     return log
 
 

@@ -1,349 +1,14 @@
 /*
  * test_albularyo.c - unit tests for the parser, detector and JSON output.
- * No dependencies. Expected behaviour comes from docs/json-schema.md.
+ * No dependencies. Expected behaviour comes from docs/json-schema.md. The slow,
+ * prefix, spray and typo rules are in test_detection.c.
  */
-#include "../src/albularyo.h"
+#include "check.h"
 
-#include <stdlib.h>
-#include <string.h>
-
-static unsigned checks, failures;
-
-#define CHECK(cond)                                                     \
-    do {                                                                \
-        checks++;                                                       \
-        if (!(cond)) {                                                  \
-            failures++;                                                 \
-            printf("    FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond);  \
-        }                                                               \
-    } while (0)
-
-#define CHECK_INT(actual, expected)                                     \
-    do {                                                                \
-        long long got_ = (long long)(actual);                           \
-        long long want_ = (long long)(expected);                        \
-        checks++;                                                       \
-        if (got_ != want_) {                                            \
-            failures++;                                                 \
-            printf("    FAIL %s:%d: %s is %lld, expected %lld\n",       \
-                   __FILE__, __LINE__, #actual, got_, want_);           \
-        }                                                               \
-    } while (0)
-
-#define CHECK_STR(actual, expected)                                     \
-    do {                                                                \
-        const char *got_ = (actual);                                    \
-        const char *want_ = (expected);                                 \
-        checks++;                                                       \
-        if (strcmp(got_, want_) != 0) {                                 \
-            failures++;                                                 \
-            printf("    FAIL %s:%d: %s is \"%s\", expected \"%s\"\n",   \
-                   __FILE__, __LINE__, #actual, got_, want_);           \
-        }                                                               \
-    } while (0)
-
-/* ---- Helpers ---- */
-
-#define ATTACKER "203.0.113.9"
-#define PRE "Mar  2 03:14:01 web1 sshd[991]: "
-
-/* 2026-03-02T00:00:00 as seconds since the epoch. */
-static const int64_t DAY = INT64_C(1772409600);
-
-static FILE *must_tmpfile(void)
-{
-    FILE *f = tmpfile();
-    if (!f) {
-        perror("tmpfile");
-        exit(2);
-    }
-    return f;
-}
-
-static void put_stamp(FILE *f, int sec)
-{
-    fprintf(f, "Mar  2 %02d:%02d:%02d web1 sshd[991]: ", sec / 3600,
-            sec / 60 % 60, sec % 60);
-}
-
-static void put_fail(FILE *f, int sec, const char *ip, const char *user)
-{
-    put_stamp(f, sec);
-    fprintf(f, "Failed password for %s from %s port 50000 ssh2\n", user, ip);
-}
-
-static void put_ok(FILE *f, int sec, const char *ip, const char *user)
-{
-    put_stamp(f, sec);
-    fprintf(f, "Accepted password for %s from %s port 50000 ssh2\n", user, ip);
-}
-
-/* n failures, `gap` seconds apart. */
-static void put_fails(FILE *f, int start, int n, int gap, const char *ip)
-{
-    for (int i = 0; i < n; i++)
-        put_fail(f, start + i * gap, ip, "root");
-}
-
-/* Analyze and close f with the default rule (5 in 60 s) and year 2026. */
-static alb_report analyze(FILE *f)
-{
-    alb_config cfg;
-    alb_report r;
-
-    memset(&r, 0, sizeof r);
-    alb_config_init(&cfg);
-    cfg.year = 2026;
-    rewind(f);
-    alb_status st = alb_analyze_stream(f, "test.log", &cfg, &r);
-    fclose(f);
-    if (st != ALB_OK) {
-        printf("    FATAL: alb_analyze_stream returned %d\n", (int)st);
-        exit(1);
-    }
-    return r;
-}
-
-static const alb_finding *find(const alb_report *r, const char *ip)
-{
-    for (size_t i = 0; i < r->finding_count; i++)
-        if (strcmp(r->findings[i].ip, ip) == 0)
-            return &r->findings[i];
-    return NULL;
-}
-
-static char *slurp(FILE *f)
-{
-    size_t cap = 4096, len = 0, n;
-    char *buf = malloc(cap);
-
-    rewind(f);
-    while (buf && (n = fread(buf + len, 1, cap - len - 1, f)) > 0) {
-        len += n;
-        if (cap - len < 2) {
-            cap *= 2;
-            char *bigger = realloc(buf, cap);
-            if (!bigger)
-                free(buf);
-            buf = bigger;
-        }
-    }
-    fclose(f);
-    if (!buf) {
-        fputs("out of memory\n", stderr);
-        exit(2);
-    }
-    buf[len] = '\0';
-    return buf;
-}
-
-/* ---- A small strict JSON checker ---- */
-
-static bool hex4(const char *s, unsigned *out)
-{
-    unsigned v = 0;
-    for (int i = 0; i < 4; i++) {
-        const char *digits = "0123456789abcdef";
-        char c = s[i];
-        if (c >= 'A' && c <= 'F')
-            c = (char)(c - 'A' + 'a');
-        const char *p = c ? strchr(digits, c) : NULL;
-        if (!p)
-            return false;
-        v = v * 16 + (unsigned)(p - digits);
-    }
-    *out = v;
-    return true;
-}
-
-static size_t put_utf8(char *out, unsigned cp)
-{
-    if (cp < 0x80) {
-        out[0] = (char)cp;
-        return 1;
-    }
-    if (cp < 0x800) {
-        out[0] = (char)(0xC0 | (cp >> 6));
-        out[1] = (char)(0x80 | (cp & 0x3F));
-        return 2;
-    }
-    if (cp < 0x10000) {
-        out[0] = (char)(0xE0 | (cp >> 12));
-        out[1] = (char)(0x80 | ((cp >> 6) & 0x3F));
-        out[2] = (char)(0x80 | (cp & 0x3F));
-        return 3;
-    }
-    out[0] = (char)(0xF0 | (cp >> 18));
-    out[1] = (char)(0x80 | ((cp >> 12) & 0x3F));
-    out[2] = (char)(0x80 | ((cp >> 6) & 0x3F));
-    out[3] = (char)(0x80 | (cp & 0x3F));
-    return 4;
-}
-
-/* Length of the valid UTF-8 sequence at s, or 0. */
-static size_t utf8_len(const char *s)
-{
-    const unsigned char *u = (const unsigned char *)s;
-    unsigned cp;
-    size_t n;
-
-    if (u[0] < 0x80)
-        return 1;
-    if (u[0] >= 0xC2 && u[0] <= 0xDF) {
-        n = 2;
-        cp = u[0] & 0x1Fu;
-    } else if ((u[0] & 0xF0) == 0xE0) {
-        n = 3;
-        cp = u[0] & 0x0Fu;
-    } else if (u[0] >= 0xF0 && u[0] <= 0xF4) {
-        n = 4;
-        cp = u[0] & 0x07u;
-    } else {
-        return 0;
-    }
-    for (size_t i = 1; i < n; i++) {
-        if ((u[i] & 0xC0) != 0x80)
-            return 0;
-        cp = (cp << 6) | (u[i] & 0x3Fu);
-    }
-    if ((n == 3 && cp < 0x800) || (n == 4 && cp < 0x10000) || cp > 0x10FFFF ||
-        (cp >= 0xD800 && cp <= 0xDFFF))
-        return 0;
-    return n;
-}
-
-/*
- * Decode the JSON string at s into out (which may be NULL). Returns the first
- * character after it, or NULL if it is not strictly valid.
- */
-static const char *json_str(const char *s, char *out)
-{
-    if (*s++ != '"')
-        return NULL;
-    while (*s != '"') {
-        char tmp[4];
-        size_t n;
-
-        if ((unsigned char)*s < 0x20)
-            return NULL;
-        if (*s == '\\') {
-            static const char from[] = "\"\\/bfnrt", to[] = "\"\\/\b\f\n\r\t";
-            unsigned cp;
-            const char *p;
-            s++;
-            if (*s == 'u') {
-                if (!hex4(s + 1, &cp))
-                    return NULL;
-                s += 5;
-                if (cp >= 0xD800 && cp <= 0xDFFF) {
-                    unsigned low;
-                    if (cp > 0xDBFF || s[0] != '\\' || s[1] != 'u' ||
-                        !hex4(s + 2, &low) || low < 0xDC00 || low > 0xDFFF)
-                        return NULL;
-                    cp = 0x10000 + ((cp - 0xD800) << 10) + (low - 0xDC00);
-                    s += 6;
-                }
-                n = put_utf8(tmp, cp);
-            } else if (*s && (p = strchr(from, *s)) != NULL) {
-                tmp[0] = to[p - from];
-                n = 1;
-                s++;
-            } else {
-                return NULL;
-            }
-        } else {
-            n = utf8_len(s);
-            if (n == 0)
-                return NULL;
-            memcpy(tmp, s, n);
-            s += n;
-        }
-        if (out) {
-            memcpy(out, tmp, n);
-            out += n;
-        }
-    }
-    if (out)
-        *out = '\0';
-    return s + 1;
-}
-
-static const char *ws(const char *s)
-{
-    return s + strspn(s, " \t\r\n");
-}
-
-static const char *digits(const char *s)
-{
-    size_t n = strspn(s, "0123456789");
-    return n ? s + n : NULL;
-}
-
-static const char *json_value(const char *s, int depth)
-{
-    s = ws(s);
-    if (depth > 32)
-        return NULL;
-    if (*s == '{' || *s == '[') {
-        char close = *s == '{' ? '}' : ']';
-        s = ws(s + 1);
-        if (*s == close)
-            return s + 1;
-        for (;;) {
-            if (close == '}') {
-                s = json_str(ws(s), NULL);
-                if (!s || *(s = ws(s)) != ':')
-                    return NULL;
-                s++;
-            }
-            s = json_value(s, depth + 1);
-            if (!s)
-                return NULL;
-            s = ws(s);
-            if (*s == close)
-                return s + 1;
-            if (*s++ != ',')
-                return NULL;
-        }
-    }
-    if (*s == '"')
-        return json_str(s, NULL);
-    if (strncmp(s, "true", 4) == 0 || strncmp(s, "null", 4) == 0)
-        return s + 4;
-    if (strncmp(s, "false", 5) == 0)
-        return s + 5;
-    if (*s == '-')
-        s++;
-    if (s[0] == '0' && s[1] >= '0' && s[1] <= '9')
-        return NULL;
-    s = digits(s);
-    if (s && *s == '.')
-        s = digits(s + 1);
-    return s;
-}
-
-static bool json_valid(const char *s)
-{
-    s = json_value(s, 0);
-    return s && *ws(s) == '\0';
-}
-
-/* Remove whitespace outside strings so checks don't depend on formatting. */
-static void json_compact(char *s)
-{
-    char *w = s;
-    bool in = false;
-    for (; *s; s++) {
-        if (!in && strchr(" \t\r\n", *s))
-            continue;
-        if (*s == '"')
-            in = !in;
-        *w++ = *s;
-        if (in && *s == '\\')
-            *w++ = *++s;
-    }
-    *w = '\0';
-}
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <time.h>
+#include <unistd.h>
 
 /* ---- Parser ---- */
 
@@ -375,8 +40,22 @@ static void test_parse_accepted(void)
     CHECK_INT(ev.type, ALB_EVENT_ACCEPTED);
     CHECK_STR(ev.user, "alice");
     CHECK_STR(ev.ip, "10.0.0.4");
+    CHECK(!ev.by_key);
     CHECK(alb_parse_line(PRE "Accepted publickey for alice from 10.0.0.4 port 4022 ssh2: ED25519 SHA256:abcDEF", 2026, &ev));
     CHECK_INT(ev.type, ALB_EVENT_ACCEPTED);
+    CHECK(ev.by_key);
+    /* Every other method, known or not, could be a guessed secret. */
+    static const char *const methods[] = {"keyboard-interactive/pam", "none",
+                                          "gssapi-with-mic", "publickeyx", "Publickey"};
+    for (size_t i = 0; i < sizeof methods / sizeof methods[0]; i++) {
+        char line[256];
+        snprintf(line, sizeof line, PRE "Accepted %s for alice from 10.0.0.4 port 1 ssh2", methods[i]);
+        CHECK(alb_parse_line(line, 2026, &ev));
+        CHECK(!ev.by_key);
+    }
+    /* A username cannot claim the method. */
+    CHECK(alb_parse_line(PRE "Accepted password for publickey from 10.0.0.4 port 1 ssh2", 2026, &ev));
+    CHECK(!ev.by_key);
 }
 
 static void test_parse_ignored(void)
@@ -504,6 +183,77 @@ static void test_parse_addresses(void)
     }
 }
 
+static void test_parse_mapped(void)
+{
+    static const struct {
+        const char *in, *out;
+    } cases[] = {
+        {"::ffff:192.0.2.1", "192.0.2.1"},
+        {"::FFFF:192.0.2.1", "192.0.2.1"},
+        {"::ffff:c000:201", "192.0.2.1"},
+        {"0:0:0:0:0:ffff:192.0.2.1", "192.0.2.1"},
+        /* Not mapped addresses, only similar. */
+        {"1::ffff:c000:201", "1::ffff:c000:201"},
+        {"2001:DB8:0:0::1", "2001:db8::1"},
+    };
+
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+        char line[256];
+        alb_event ev;
+        snprintf(line, sizeof line, PRE "Failed password for root from %s port 22 ssh2", cases[i].in);
+        CHECK(alb_parse_line(line, 2026, &ev));
+        CHECK_STR(ev.ip, cases[i].out);
+    }
+}
+
+/* 00:00:00 on a date, from known day numbers, so the parser is not its own judge. */
+#define Y2020_FEB29 INT64_C(1582934400)
+#define Y2023_DEC31 INT64_C(1703980800)
+#define Y2024_JAN01 INT64_C(1704067200)
+#define Y2024_FEB29 INT64_C(1709164800)
+#define Y2025_DEC31 INT64_C(1767139200)
+#define Y2026_JAN01 INT64_C(1767225600)
+#define Y2096_FEB29 INT64_C(3981312000)
+#define Y2100_DEC31 INT64_C(4133894400)
+
+static void test_parse_year(void)
+{
+    static const struct {
+        const char *stamp;
+        int64_t latest, time; /* time -1 = must be rejected */
+    } cases[] = {
+        {"Mar  2 00:00:00", INT64_C(1772409600), INT64_C(1772409600)}, /* latest is allowed */
+        {"Mar  2 00:00:01", INT64_C(1772409600), INT64_C(1740873601)}, /* one second is not */
+        {"Dec 31 00:00:00", Y2026_JAN01, Y2025_DEC31},
+        {"Jan  1 00:00:00", Y2026_JAN01, Y2026_JAN01},
+        {"Jan  1 00:00:00", Y2025_DEC31, INT64_C(1735689600)},
+        {"Dec 31 00:00:00", Y2025_DEC31, Y2025_DEC31},
+        {"Feb 29 00:00:00", Y2025_DEC31, Y2024_FEB29},
+        {"Feb 29 00:00:00", Y2024_FEB29, Y2024_FEB29},
+        {"Feb 29 00:00:00", Y2024_FEB29 - 1, Y2020_FEB29},
+        {"Feb 29 00:00:00", Y2100_DEC31, Y2096_FEB29}, /* 2100 has no leap day */
+        {"Feb 30 00:00:00", Y2026_JAN01, -1},
+        {"Apr 31 00:00:00", Y2026_JAN01, -1},
+        /* ISO stamps carry their year, even a late one. */
+        {"2026-01-01T00:00:00Z", Y2024_JAN01, Y2026_JAN01},
+        {"2023-12-31T00:00:00Z", Y2026_JAN01, Y2023_DEC31},
+    };
+
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+        char line[256];
+        alb_event ev;
+        snprintf(line, sizeof line, "%s web1 sshd[1]: Failed password for root from 203.0.113.9 port 22 ssh2",
+                 cases[i].stamp);
+        bool parsed = alb_parse_line_before(line, cases[i].latest, &ev);
+        if (parsed != (cases[i].time >= 0) || (parsed && ev.time != cases[i].time))
+            printf("    stamp %s, latest %lld\n", cases[i].stamp, (long long)cases[i].latest);
+        CHECK_INT(parsed, cases[i].time >= 0);
+        CHECK_INT(ev.type, parsed ? ALB_EVENT_FAILED : ALB_EVENT_NONE);
+        if (parsed && cases[i].time >= 0)
+            CHECK_INT(ev.time, cases[i].time);
+    }
+}
+
 static void test_parse_injection(void)
 {
     alb_event ev;
@@ -559,6 +309,15 @@ static void test_threshold(void)
         CHECK_INT(d->first_seen, DAY + 1000);
         CHECK_INT(d->last_seen, DAY + 1020);
         CHECK_INT(d->severity, ALB_SEV_MEDIUM);
+        CHECK_INT(d->detection, ALB_DETECT_BURST);
+        CHECK_INT(d->scope, ALB_SCOPE_ADDRESS);
+        CHECK_INT(d->threshold, 5);
+        CHECK_INT(d->window, 60);
+        CHECK_INT(d->source_count, 1);
+        if (d->source_count == 1) {
+            CHECK_STR(d->sources[0].ip, "192.0.2.5");
+            CHECK_INT(d->sources[0].failures, 5);
+        }
         CHECK(d->rule != NULL && d->rule == alb_rule_get(ALB_ATTACK_BRUTE_FORCE));
     }
     CHECK_INT(r.lines_total, 9);
@@ -632,12 +391,13 @@ static void test_burst_split(void)
 
 static void test_interleaved(void)
 {
-    /* Eight addresses, 3 failures each, all within 24 s: nobody qualifies.
-     * One more address makes 6 among them and does. */
+    /* Seven addresses, 3 failures each, all within 21 s: nobody qualifies, and
+     * they are one too few for a spray. One more address makes 6 among them
+     * and does. */
     FILE *f = must_tmpfile();
-    for (int i = 0; i < 24; i++) {
+    for (int i = 0; i < 21; i++) {
         char ip[ALB_IP_MAX];
-        snprintf(ip, sizeof ip, "198.51.100.%d", 10 + i % 8);
+        snprintf(ip, sizeof ip, "198.51.100.%d", 10 + i % 7);
         put_fail(f, 1000 + i, ip, "root");
         if (i % 4 == 0)
             put_fail(f, 1000 + i, ATTACKER, "root");
@@ -645,7 +405,7 @@ static void test_interleaved(void)
     alb_report r = analyze(f);
     CHECK_INT(r.finding_count, 1);
     CHECK(find(&r, ATTACKER) != NULL);
-    CHECK_INT(r.unique_ips, 9);
+    CHECK_INT(r.unique_ips, 8);
     alb_report_free(&r);
 }
 
@@ -715,7 +475,8 @@ static void test_ordering(void)
     put_fails(f, 1000, 6, 2, "192.0.2.1");
     put_fails(f, 1000, 9, 2, "192.0.2.3");
     put_fails(f, 1000, 5, 2, "192.0.2.4");
-    put_ok(f, 1020, "192.0.2.4", "root"); /* critical despite fewer failures */
+    /* Critical despite fewer failures. Not "root": that would be a typo. */
+    put_ok(f, 1020, "192.0.2.4", "backup");
     alb_report r = analyze(f);
     CHECK_INT(r.finding_count, 4);
     if (r.finding_count == 4) {
@@ -758,6 +519,8 @@ static void test_compromise(void)
             CHECK_INT(d->compromise_suspected, cases[i].suspected);
             CHECK_STR(d->compromised_user, cases[i].suspected ? "backup" : "");
             CHECK_INT(d->severity, cases[i].suspected ? ALB_SEV_CRITICAL : ALB_SEV_MEDIUM);
+            CHECK(d->rule == alb_rule_get(cases[i].suspected ? ALB_ATTACK_COMPROMISE
+                                                             : ALB_ATTACK_BRUTE_FORCE));
         }
         alb_report_free(&r);
     }
@@ -833,17 +596,472 @@ static void test_errors(void)
     memset(&r, 0, sizeof r);
     CHECK_INT(alb_analyze_file("no/such/file.log", &cfg, &r), ALB_ERR_IO);
 
-    for (int i = 0; i < 2; i++) {
+    CHECK_INT(cfg.year, 0);
+    CHECK_INT(cfg.slow_threshold, 15);
+    CHECK_INT(cfg.slow_window, 86400);
+    CHECK_INT(cfg.slow_users, 3);
+    CHECK_INT(cfg.spray_sources, 8);
+    CHECK_INT(cfg.spray_window, 21600);
+    CHECK_INT(cfg.typo_limit, 6);
+    CHECK(cfg.ignore == NULL);
+
+    for (int i = 0; i < 3; i++) {
         FILE *f = must_tmpfile();
         alb_config_init(&cfg);
         if (i == 0)
             cfg.threshold = 0;
-        else
+        else if (i == 1)
             cfg.window = 0;
+        else
+            cfg.spray_sources = 1; /* one source is not a spray */
         CHECK_INT(alb_analyze_stream(f, "x", &cfg, &r), ALB_ERR_ARG);
         fclose(f);
     }
     CHECK(alb_rule_get(ALB_ATTACK_COUNT) == NULL);
+}
+
+/* ---- Trusted networks ---- */
+
+static void test_net_parse(void)
+{
+    static const struct {
+        const char *text;
+        int bits; /* -1 = must be rejected */
+        bool v6;
+    } cases[] = {
+        {"10.0.0.0/8", 8, false},       {"0.0.0.0/0", 0, false},
+        {"192.0.2.1/32", 32, false},    {"192.0.2.1", 32, false},
+        {"2001:db8::/32", 32, true},    {"::/0", 0, true},
+        {"2001:db8::1/128", 128, true}, {"::1", 128, true},
+        {"", -1, false},                {"/", -1, false},
+        {"/8", -1, false},              {"10.0.0.0/", -1, false},
+        {"10.0.0.0/33", -1, false},     {"2001:db8::/129", -1, false},
+        {"10.0.0.0/-1", -1, false},     {"10.0.0.0/+8", -1, false},
+        {"10.0.0.0/ 8", -1, false},     {"10.0.0.0/8x", -1, false},
+        {"10.0.0.0/8/8", -1, false},    {"10.0.0.0//8", -1, false},
+        {"10.0.0.0/0x8", -1, false},    {"10.0.0.0/255.0.0.0", -1, false},
+        {"10.0.0/8", -1, false},        {"256.0.0.0/8", -1, false},
+        {"2001:db8:::/32", -1, false},  {"example.com", -1, false},
+        {"example.com/8", -1, false},   {"10.0.0.1-10.0.0.9", -1, false},
+        {" 10.0.0.0/8", -1, false},     {"fe80::1%en0/64", -1, false},
+        /* Lengths that wrap around to 8 in 8, 32 and 64 bits. */
+        {"10.0.0.0/264", -1, false},
+        {"10.0.0.0/4294967304", -1, false},
+        {"10.0.0.0/18446744073709551624", -1, false},
+    };
+
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+        alb_net net;
+        memset(&net, 0x5A, sizeof net);
+        bool ok = alb_net_parse(cases[i].text, &net);
+        if (ok != (cases[i].bits >= 0))
+            printf("    network: \"%s\"\n", cases[i].text);
+        CHECK_INT(ok, cases[i].bits >= 0);
+        if (ok && cases[i].bits >= 0) {
+            CHECK_INT(net.bits, cases[i].bits);
+            CHECK_INT(net.v6, cases[i].v6);
+        }
+    }
+
+    /* Nothing that long is an address, and it must not be copied blindly. */
+    char longer[4096];
+    alb_net net;
+    memset(longer, '1', sizeof longer - 1);
+    longer[sizeof longer - 1] = '\0';
+    CHECK(!alb_net_parse(longer, &net));
+
+    /* Host bits are allowed and cleared. */
+    static const unsigned char masked[4] = {10, 128, 0, 0};
+    CHECK(alb_net_parse("10.255.255.255/9", &net));
+    CHECK(memcmp(net.addr, masked, sizeof masked) == 0);
+}
+
+static void test_net_contains(void)
+{
+    static const struct {
+        const char *net, *ip;
+        bool inside;
+    } cases[] = {
+        {"0.0.0.0/0", "255.255.255.255", true}, {"0.0.0.0/0", "0.0.0.0", true},
+        {"0.0.0.0/0", "::1", false},            {"::/0", "2001:db8::1", true},
+        {"::/0", "10.0.0.1", false},            {"::/0", "0.0.0.0", false},
+        {"192.0.2.1/32", "192.0.2.1", true},    {"192.0.2.1/32", "192.0.2.0", false},
+        {"192.0.2.1", "192.0.2.1", true},       {"192.0.2.1", "192.0.2.2", false},
+        {"192.0.2.0/31", "192.0.2.1", true},    {"192.0.2.0/31", "192.0.2.2", false},
+        {"10.0.0.0/9", "10.127.255.255", true}, {"10.0.0.0/9", "10.128.0.0", false},
+        {"172.16.0.0/12", "172.31.255.255", true}, {"172.16.0.0/12", "172.32.0.0", false},
+        {"10.9.8.7/8", "10.1.2.3", true},       {"10.9.8.7/8", "11.9.8.7", false},
+        {"2001:db8:1:2::/64", "2001:db8:1:2:ffff:ffff:ffff:ffff", true},
+        {"2001:db8:1:2::/64", "2001:db8:1:3::", false},
+        {"2001:db8:1:2::9/64", "2001:db8:1:2::1", true},
+        {"2001:db8::1/128", "2001:db8::1", true}, {"2001:db8::1/128", "2001:db8::", false},
+        {"2001:db8::1", "2001:db8:0:0::1", true}, {"2001:db8::/33", "2001:db8:8000::1", false},
+        /* The first bytes match, the family does not. */
+        {"32.1.13.184/32", "2001:db8::1", false}, {"2001:db8::/32", "32.1.13.184", false},
+        /* Mapped networks follow the parser, which stores IPv4. */
+        {"::ffff:10.0.0.0/104", "10.1.2.3", true}, {"::ffff:10.0.0.5", "10.0.0.5", true},
+        {"10.0.0.0/8", "", false},              {"10.0.0.0/8", "nonsense", false},
+    };
+    alb_netlist list = {0};
+
+    CHECK(!alb_netlist_contains(&list, "10.0.0.1"));
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+        alb_net net;
+        CHECK(alb_net_parse(cases[i].net, &net));
+        bool inside = alb_net_contains(&net, cases[i].ip);
+        if (inside != cases[i].inside)
+            printf("    %s in %s\n", cases[i].ip, cases[i].net);
+        CHECK_INT(inside, cases[i].inside);
+
+        /* A list of one must agree with the network itself. */
+        alb_netlist one = {0};
+        CHECK_INT(alb_netlist_add(&one, &net), ALB_OK);
+        CHECK_INT(alb_netlist_contains(&one, cases[i].ip), cases[i].inside);
+        alb_netlist_free(&one);
+    }
+
+    /* A list matches when any entry does; it has to grow for this many. The
+     * even networks come last and lie inside each other. */
+    for (int i = 199; i >= 0; i--) {
+        char text[32];
+        alb_net net;
+        snprintf(text, sizeof text, "10.%d.0.0/%d", i, i % 2 ? 24 : 16);
+        CHECK(alb_net_parse(text, &net));
+        CHECK_INT(alb_netlist_add(&list, &net), ALB_OK);
+        snprintf(text, sizeof text, "10.%d.7.0/24", i);
+        CHECK(alb_net_parse(text, &net));
+        CHECK_INT(alb_netlist_add(&list, &net), ALB_OK);
+    }
+    for (int i = 0; i < 200; i++) {
+        char ip[ALB_IP_MAX];
+        snprintf(ip, sizeof ip, "10.%d.0.255", i);
+        CHECK(alb_netlist_contains(&list, ip));
+        snprintf(ip, sizeof ip, "10.%d.7.1", i);
+        CHECK(alb_netlist_contains(&list, ip));
+        snprintf(ip, sizeof ip, "10.%d.255.255", i);
+        CHECK_INT(alb_netlist_contains(&list, ip), i % 2 == 0);
+    }
+    CHECK(!alb_netlist_contains(&list, "10.200.0.1"));
+    CHECK(!alb_netlist_contains(&list, "9.255.255.255"));
+    CHECK(!alb_netlist_contains(&list, "2001:db8::1"));
+    alb_netlist_free(&list);
+}
+
+/* ---- Files on disk ---- */
+
+static char tmp_dir[256];
+
+static const char *tmp_path(const char *name)
+{
+    static char paths[4][512];
+    static unsigned next;
+    char *path = paths[next++ % 4];
+
+    if (!tmp_dir[0]) {
+        const char *base = getenv("TMPDIR");
+        /* mkdir refuses an existing path, so nobody can plant one. macOS hides
+         * mkdtemp from strict POSIX programs. */
+        snprintf(tmp_dir, sizeof tmp_dir, "%.200s/albularyo-test-%ld",
+                 base && *base ? base : "/tmp", (long)getpid());
+        if (mkdir(tmp_dir, 0700) != 0) {
+            perror(tmp_dir);
+            exit(2);
+        }
+    }
+    snprintf(path, sizeof paths[0], "%s/%s", tmp_dir, name);
+    return path;
+}
+
+static FILE *create(const char *name)
+{
+    FILE *f = fopen(tmp_path(name), "wb");
+    if (!f) {
+        perror(name);
+        exit(2);
+    }
+    return f;
+}
+
+static void put_file(const char *name, const char *text)
+{
+    FILE *f = create(name);
+    fputs(text, f);
+    fclose(f);
+}
+
+/* Close f with this modification time. */
+static void close_dated(FILE *f, int64_t mtime)
+{
+    struct timespec times[2] = {{.tv_sec = (time_t)mtime}, {.tv_sec = (time_t)mtime}};
+    if (fflush(f) != 0 || futimens(fileno(f), times) != 0) {
+        perror("futimens");
+        exit(2);
+    }
+    fclose(f);
+}
+
+static void remove_files(void)
+{
+    static const char *const names[] = {"allow", "a.log", "b.log"};
+    for (size_t i = 0; i < sizeof names / sizeof names[0]; i++)
+        unlink(tmp_path(names[i]));
+    rmdir(tmp_dir);
+    tmp_dir[0] = '\0';
+}
+
+static void test_allowlist_file(void)
+{
+    static const struct {
+        const char *text;
+        unsigned long bad_line; /* 0 = loads */
+        const char *inside;     /* an address the list must contain */
+    } cases[] = {
+        {"", 0, NULL},
+        {"# only a comment", 0, NULL},
+        {"# office\n\n10.0.0.0/8\n   \n\t\n2001:db8::/32", 0, "2001:db8::1"},
+        {"# office\r\n\r\n10.0.0.0/8\r\n2001:db8::/32\r\n", 0, "10.1.1.1"},
+        {"  # indented\n  192.0.2.1  \n", 0, "192.0.2.1"},
+        {"10.0.0.0/8   # office\n", 0, "10.1.1.1"},
+        {"nonsense\n", 1, NULL},
+        {"# comment\n\n10.0.0.0/8\n10.0.0.0/99\n10.0.0.0/8\n", 4, NULL},
+        {"# comment\r\n\r\n10.0.0.0/99\r\n", 3, NULL},
+        {"10.0.0.0/8\n10.0.0.0/8 192.0.2.0/24\n", 2, NULL},
+        {"10.0.0.0/8\n10.0.0.0/8, 192.0.2.0/24", 2, NULL},
+    };
+
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+        alb_netlist list = {0};
+        unsigned long bad = 0;
+        put_file("allow", cases[i].text);
+        alb_status st = alb_netlist_load(&list, tmp_path("allow"), &bad);
+        if (st != (cases[i].bad_line ? ALB_ERR_ARG : ALB_OK))
+            printf("    allowlist: %s\n", cases[i].text);
+        CHECK_INT(st, cases[i].bad_line ? ALB_ERR_ARG : ALB_OK);
+        if (cases[i].bad_line)
+            CHECK_INT(bad, cases[i].bad_line);
+        else if (cases[i].inside)
+            CHECK(alb_netlist_contains(&list, cases[i].inside));
+        else
+            CHECK_INT(list.count, 0);
+        alb_netlist_free(&list);
+    }
+
+    /* A NUL must not hide the rest of an entry, nor a long line shift the count. */
+    alb_netlist list = {0};
+    unsigned long bad = 0;
+    FILE *f = create("allow");
+    fputs("#", f);
+    for (int i = 0; i < 100000; i++)
+        fputc('x', f);
+    fwrite("\n10.0.0.0/8\0junk\n", 1, 17, f);
+    fclose(f);
+    CHECK_INT(alb_netlist_load(&list, tmp_path("allow"), &bad), ALB_ERR_ARG);
+    CHECK_INT(bad, 2);
+    alb_netlist_free(&list);
+
+    /* Two files add up, and an unreadable one is an I/O error. */
+    put_file("allow", "10.0.0.0/8\n");
+    CHECK_INT(alb_netlist_load(&list, tmp_path("allow"), &bad), ALB_OK);
+    put_file("allow", "192.0.2.0/24\n");
+    CHECK_INT(alb_netlist_load(&list, tmp_path("allow"), &bad), ALB_OK);
+    CHECK(alb_netlist_contains(&list, "10.1.1.1"));
+    CHECK(alb_netlist_contains(&list, "192.0.2.77"));
+    CHECK_INT(alb_netlist_load(&list, tmp_path("missing"), &bad), ALB_ERR_IO);
+    alb_netlist_free(&list);
+    remove_files();
+}
+
+static void test_allowlist_applied(void)
+{
+    alb_net net;
+    alb_netlist list = {0};
+    alb_config cfg = defaults();
+
+    CHECK(alb_net_parse("10.0.0.0/8", &net));
+    CHECK_INT(alb_netlist_add(&list, &net), ALB_OK);
+    cfg.ignore = &list;
+
+    FILE *f = must_tmpfile();
+    put_fails(f, 1000, 20, 1, "10.0.0.7");
+    put_fails(f, 1000, 5, 1, "::ffff:10.0.0.8"); /* the same network, mapped */
+    put_stamp(f, 1100);
+    fputs("message repeated 9 times: [ Failed password for root from 10.0.0.7 port 1 ssh2]\n", f);
+    put_ok(f, 1101, "10.0.0.7", "root");
+    put_fails(f, 1000, 5, 1, ATTACKER);
+    put_fail(f, 2000, "2001:db8::1", "root");
+    alb_report r = analyze_with(f, &cfg);
+    CHECK_INT(r.lines_total, 33);
+    CHECK_INT(r.events_ignored, 20 + 5 + 9 + 1);
+    CHECK_INT(r.events_failed, 6);
+    CHECK_INT(r.events_accepted, 0);
+    CHECK_INT(r.unique_ips, 2);
+    CHECK_INT(r.finding_count, 1);
+    CHECK_INT(r.typo_ip_count, 0);
+    CHECK(find(&r, ATTACKER) != NULL);
+    alb_report_free(&r);
+    alb_netlist_free(&list);
+}
+
+/* A burst cut in two by log rotation. */
+static void test_rotated_files(void)
+{
+    alb_config cfg = defaults();
+    FILE *f = create("a.log"); /* the older file */
+    put_fail(f, 10, "10.0.0.7", "alice");
+    put_fails(f, 1000, 3, 10, ATTACKER);
+    fclose(f);
+    f = create("b.log");
+    put_fails(f, 1030, 3, 10, ATTACKER);
+    put_fail(f, 5000, "10.0.0.8", "bruno");
+    fclose(f);
+
+    for (unsigned order = 0; order < 2; order++) {
+        const char *paths[2] = {tmp_path(order ? "b.log" : "a.log"),
+                                tmp_path(order ? "a.log" : "b.log")};
+        alb_report r;
+        size_t bad = 99;
+        CHECK_INT(alb_analyze_files(paths, 2, &cfg, &r, &bad), ALB_OK);
+        CHECK_INT(r.file_count, 2);
+        if (r.file_count == 2) {
+            CHECK_STR(r.files[0], paths[0]);
+            CHECK_STR(r.files[1], paths[1]);
+        }
+        CHECK_INT(r.lines_total, 8);
+        CHECK_INT(r.events_failed, 8);
+        CHECK_INT(r.unique_ips, 3);
+        CHECK_INT(r.finding_count, 1);
+        const alb_finding *d = find(&r, ATTACKER);
+        CHECK(d != NULL);
+        if (d) {
+            CHECK_INT(d->burst_count, 1);
+            CHECK_INT(d->failures, 6);
+            CHECK_INT(d->first_seen, DAY + 1000);
+            CHECK_INT(d->last_seen, DAY + 1050);
+            CHECK_INT(d->evidence_count, 6);
+            for (unsigned i = 0; i < d->evidence_count && i < 6; i++) {
+                CHECK_INT(d->evidence[i].file, i < 3 ? order : 1 - order);
+                CHECK_INT(d->evidence[i].line_no, i < 3 ? i + 2 : i - 2);
+            }
+        }
+        alb_report_free(&r);
+    }
+
+    /* Neither half is a burst by itself. */
+    alb_report r;
+    CHECK_INT(alb_analyze_file(tmp_path("a.log"), &cfg, &r), ALB_OK);
+    CHECK_INT(r.finding_count, 0);
+    alb_report_free(&r);
+
+    /* One unreadable file fails the run, and is named. */
+    const char *paths[3] = {tmp_path("a.log"), tmp_path("missing"), tmp_path("b.log")};
+    size_t bad = 99;
+    CHECK_INT(alb_analyze_files(paths, 3, &cfg, &r, &bad), ALB_ERR_IO);
+    CHECK_INT(bad, 1);
+    CHECK_INT(alb_analyze_files(paths, 0, &cfg, &r, &bad), ALB_ERR_ARG);
+    remove_files();
+}
+
+static void put_dated(FILE *f, const char *stamp, int sec, const char *ip)
+{
+    fprintf(f, "%s:%02d web1 sshd[1]: Failed password for root from %s port 1 ssh2\n",
+            stamp, sec, ip);
+}
+
+static void check_new_year(const alb_report *r)
+{
+    CHECK_INT(r->finding_count, 1);
+    if (r->finding_count == 1) {
+        CHECK_INT(r->findings[0].first_seen, Y2024_JAN01 - 10);
+        CHECK_INT(r->findings[0].last_seen, Y2024_JAN01 + 2);
+        CHECK_INT(r->findings[0].burst_count, 1);
+    }
+}
+
+/* Without --year the file's own date decides, not today's. */
+static void test_year_from_mtime(void)
+{
+    alb_config cfg;
+    alb_report r;
+
+    alb_config_init(&cfg);
+    setenv("TZ", "UTC0", 1);
+    tzset();
+
+    /* New Year inside one file. */
+    FILE *f = create("a.log");
+    for (int i = 0; i < 3; i++)
+        put_dated(f, "Dec 31 23:59", 50 + i, ATTACKER);
+    for (int i = 0; i < 3; i++)
+        put_dated(f, "Jan  1 00:00", i, ATTACKER);
+    close_dated(f, Y2024_JAN01 + 600);
+    CHECK_INT(alb_analyze_file(tmp_path("a.log"), &cfg, &r), ALB_OK);
+    check_new_year(&r);
+    alb_report_free(&r);
+
+    /* The same with shuffled lines: the reading order carries no meaning. */
+    f = create("a.log");
+    put_dated(f, "Jan  1 00:00", 2, ATTACKER);
+    put_dated(f, "Dec 31 23:59", 52, ATTACKER);
+    put_dated(f, "Jan  1 00:00", 0, ATTACKER);
+    put_dated(f, "Dec 31 23:59", 50, ATTACKER);
+    put_dated(f, "Jan  1 00:00", 1, ATTACKER);
+    close_dated(f, Y2024_JAN01 + 600);
+    CHECK_INT(alb_analyze_file(tmp_path("a.log"), &cfg, &r), ALB_OK);
+    check_new_year(&r);
+    alb_report_free(&r);
+
+    /* New Year between two rotated files, given in either order. */
+    f = create("a.log");
+    for (int i = 0; i < 3; i++)
+        put_dated(f, "Dec 31 23:59", 50 + i, ATTACKER);
+    close_dated(f, Y2024_JAN01 - 8);
+    f = create("b.log");
+    for (int i = 0; i < 3; i++)
+        put_dated(f, "Jan  1 00:00", i, ATTACKER);
+    close_dated(f, Y2024_JAN01 + 90 * 86400);
+    for (int order = 0; order < 2; order++) {
+        const char *paths[2] = {tmp_path(order ? "b.log" : "a.log"),
+                                tmp_path(order ? "a.log" : "b.log")};
+        CHECK_INT(alb_analyze_files(paths, 2, &cfg, &r, NULL), ALB_OK);
+        check_new_year(&r);
+        alb_report_free(&r);
+    }
+
+    /* A stamp up to one day past the mtime still belongs to that year. With
+     * the earlier mtime the last line alone falls in 2023. */
+    for (int late = 0; late < 2; late++) {
+        f = create("a.log");
+        for (int i = 0; i < 5; i++)
+            put_dated(f, "Jan  2 12:00", i, ATTACKER);
+        close_dated(f, Y2024_JAN01 + 12 * 3600 + (late ? 4 : 3));
+        CHECK_INT(alb_analyze_file(tmp_path("a.log"), &cfg, &r), ALB_OK);
+        CHECK_INT(r.finding_count, late);
+        alb_report_free(&r);
+    }
+
+    /* "Local wall clock": 20:00 UTC on Jan 1 is 10:00 on Jan 2 in Kiritimati. */
+    setenv("TZ", "LINT-14", 1);
+    tzset();
+    f = create("a.log");
+    for (int i = 0; i < 5; i++)
+        put_dated(f, "Jan  3 09:00", i, ATTACKER);
+    close_dated(f, Y2024_JAN01 + 20 * 3600);
+    CHECK_INT(alb_analyze_file(tmp_path("a.log"), &cfg, &r), ALB_OK);
+    CHECK_INT(r.finding_count, 1);
+    if (r.finding_count == 1)
+        CHECK_INT(r.findings[0].first_seen, Y2024_JAN01 + 2 * 86400 + 9 * 3600);
+    alb_report_free(&r);
+    setenv("TZ", "UTC0", 1);
+    tzset();
+
+    /* A given year wins over the file's date, and every line gets it. */
+    cfg.year = 2026;
+    CHECK_INT(alb_analyze_file(tmp_path("a.log"), &cfg, &r), ALB_OK);
+    CHECK_INT(r.finding_count, 1);
+    if (r.finding_count == 1)
+        CHECK_INT(r.findings[0].first_seen, Y2026_JAN01 + 2 * 86400 + 9 * 3600);
+    alb_report_free(&r);
+    remove_files();
 }
 
 /* ---- JSON ---- */
@@ -903,63 +1121,160 @@ static char *report_json(FILE *log)
     return json;
 }
 
+static void expect(const char *json, const char *const *parts, size_t count)
+{
+    for (size_t i = 0; i < count; i++) {
+        if (!strstr(json, parts[i]))
+            printf("    missing from the report: %s\n", parts[i]);
+        CHECK(strstr(json, parts[i]) != NULL);
+    }
+}
+
+#define EXPECT(json, parts) expect(json, parts, sizeof(parts) / sizeof *(parts))
+#define CONFIG_JSON                                                          \
+    "\"config\":{\"threshold\":5,\"window_seconds\":60,\"slow_threshold\":15," \
+    "\"slow_window_seconds\":86400,\"slow_users\":3,\"spray_sources\":8,"    \
+    "\"spray_window_seconds\":21600,\"typo_limit\":6}"
+
 static void test_report_json(void)
 {
-    static const char *const expected[] = {
-        "\"schema_version\":1", "\"tool\":\"albularyo\"", "\"source\":\"test.log\"",
-        "\"config\":{\"threshold\":5,\"window_seconds\":60}",
-        "\"lines_total\":8", "\"failed_logins\":7", "\"accepted_logins\":1",
-        "\"unique_ips\":1", "\"findings\":1",
+    static const char *const attack[] = {
+        "\"schema_version\":2", "\"tool\":\"albularyo\"", "\"files\":[\"test.log\"]",
+        CONFIG_JSON,
+        "\"lines_total\":15", "\"failed_logins\":13", "\"accepted_logins\":2",
+        "\"ignored_logins\":0", "\"cleared_as_typos\":[\"10.8.0.22\"]",
+        "\"unique_ips\":2", "\"findings\":1",
         "\"severity\":{\"medium\":0,\"high\":0,\"critical\":1}",
-        "\"id\":\"brute_force:203.0.113.9\"", "\"creature\":", "\"epithet\":",
-        "\"warning\":", "\"attack\":\"brute_force\"", "\"mitre_id\":\"T1110\"",
-        "\"explanation\":", "\"source_ip\":\"203.0.113.9\"", "\"severity\":\"critical\"",
+        "\"id\":\"compromised_account:203.0.113.9\"", "\"creature\":\"Aswang\"",
+        "\"epithet\":", "\"warning\":", "\"attack\":\"compromised_account\"",
+        "\"mitre_id\":\"T1078\",\"detection\":\"burst\",\"scope\":\"address\"",
+        "\"explanation\":", "\"source_ip\":\"203.0.113.9\"", "\"source_prefix\":null",
+        "\"sources\":[{\"ip\":\"203.0.113.9\",\"failures\":7}]",
+        "\"severity\":\"critical\"", "\"threshold\":5", "\"window_seconds\":60",
         "\"failure_count\":7", "\"total_failures\":7", "\"peak_in_window\":7",
         "\"first_seen\":\"2026-03-02T00:16:40\"", "\"last_seen\":\"2026-03-02T00:16:46\"",
         "\"duration_seconds\":6", "\"compromise_suspected\":true",
         "\"compromised_user\":\"root\"", "\"mitigations\":[\"",
         "\"bursts\":[{\"start\":\"2026-03-02T00:16:40\",\"end\":\"2026-03-02T00:16:46\",\"failures\":7}]",
-        "\"evidence\":[{\"line\":1,\"text\":\"Mar  2 00:16:40 web1 sshd[991]: ",
+        "\"evidence\":[{\"file\":\"test.log\",\"line\":1,\"text\":\"Mar  2 00:16:40 web1 sshd[991]: ",
     };
+    /* Two odd usernames keep the burst from being someone's typos. */
     FILE *f = must_tmpfile();
     put_fails(f, 1000, 5, 1, ATTACKER);
     put_fail(f, 1005, ATTACKER, "invalid user \"quo\\te\"");
     put_fail(f, 1006, ATTACKER, "invalid user \xFF\x01\t\xC3");
     put_ok(f, 1010, ATTACKER, "root");
+    put_fails(f, 9000, 6, 1, "10.8.0.22");
+    put_ok(f, 9010, "10.8.0.22", "root");
     char *json = report_json(f);
-    for (size_t i = 0; i < sizeof expected / sizeof expected[0]; i++) {
-        if (!strstr(json, expected[i]))
-            printf("    missing from the report: %s\n", expected[i]);
-        CHECK(strstr(json, expected[i]) != NULL);
-    }
+    EXPECT(json, attack);
+    CHECK(strstr(json, "\"source\":") == NULL); /* replaced by "files" */
     free(json);
 
+    static const char *const plain[] = {
+        "\"id\":\"brute_force:203.0.113.9\"", "\"creature\":\"Kapre\"",
+        "\"attack\":\"brute_force\"", "\"mitre_id\":\"T1110\"",
+        "\"compromise_suspected\":false", "\"compromised_user\":null",
+        "\"cleared_as_typos\":[]",
+    };
     f = must_tmpfile();
     put_fails(f, 1000, 5, 1, ATTACKER);
     json = report_json(f);
-    CHECK(strstr(json, "\"compromise_suspected\":false") != NULL);
-    CHECK(strstr(json, "\"compromised_user\":null") != NULL);
+    EXPECT(json, plain);
     free(json);
 
+    static const char *const empty[] = {"\"findings\":[]", "\"files\":[\"test.log\"]",
+                                        CONFIG_JSON, "\"cleared_as_typos\":[]"};
     json = report_json(must_tmpfile());
-    CHECK(strstr(json, "\"findings\":[]") != NULL);
+    EXPECT(json, empty);
     free(json);
 }
 
-/* ---- Runner ---- */
+static void test_report_json_scopes(void)
+{
+    static const char *const prefix[] = {
+        "\"id\":\"brute_force:2001:db8:1:2::/64\"", "\"scope\":\"prefix\"",
+        "\"source_ip\":null", "\"source_prefix\":\"2001:db8:1:2::/64\"",
+        "\"sources\":[{\"ip\":\"2001:db8:1:2::2\",\"failures\":4},{\"ip\":\"2001:db8:1:2::1\",\"failures\":3}]",
+    };
+    FILE *f = must_tmpfile();
+    put_fails(f, 1000, 3, 1, "2001:db8:1:2::1");
+    put_fails(f, 1010, 4, 1, "2001:db8:1:2::2");
+    char *json = report_json(f);
+    EXPECT(json, prefix);
+    free(json);
+
+    static const char *const spray[] = {
+        "\"id\":\"password_spray:2026-03-02T00:16:40\"", "\"creature\":\"Mambabarang\"",
+        "\"attack\":\"password_spray\"",
+        "\"mitre_id\":\"T1110.003\",\"detection\":\"spray\",\"scope\":\"distributed\"",
+        "\"source_ip\":null", "\"source_prefix\":null",
+        "\"threshold\":8", "\"window_seconds\":21600",
+        "{\"ip\":\"198.51.100.1\",\"failures\":1}", "{\"ip\":\"198.51.100.8\",\"failures\":1}",
+    };
+    f = must_tmpfile();
+    for (int i = 1; i <= 8; i++) {
+        char ip[ALB_IP_MAX];
+        snprintf(ip, sizeof ip, "198.51.100.%d", i);
+        put_fail(f, 1000 + 600 * (i - 1), ip, "root");
+    }
+    json = report_json(f);
+    EXPECT(json, spray);
+    free(json);
+
+    static const char *const slow[] = {
+        "\"id\":\"brute_force:203.0.113.9\"", "\"detection\":\"slow_burn\",\"scope\":\"address\"",
+        "\"threshold\":15", "\"window_seconds\":86400",
+    };
+    static const char *const users[] = {"root", "admin", "test"};
+    f = must_tmpfile();
+    for (int i = 0; i < 15; i++)
+        put_fail(f, 1000 + 600 * i, ATTACKER, users[i % 3]);
+    json = report_json(f);
+    EXPECT(json, slow);
+    free(json);
+}
+
+static void test_report_text(void)
+{
+    /* Control bytes from a log must never reach the terminal. */
+    FILE *f = must_tmpfile();
+    for (int i = 0; i < 6; i++)
+        put_fail(f, 1000 + i, ATTACKER, "invalid user \x1b[2J\x07" "root");
+    alb_report r = analyze(f);
+    FILE *out = must_tmpfile();
+    CHECK_INT(alb_report_write_text(&r, out, false), ALB_OK);
+    alb_report_free(&r);
+    char *text = slurp(out);
+    CHECK(strstr(text, ATTACKER) != NULL);
+    CHECK(strchr(text, '\x1b') == NULL);
+    CHECK(strchr(text, '\x07') == NULL);
+    free(text);
+
+    /* A cleared address is mentioned: nothing is hidden silently. */
+    f = must_tmpfile();
+    put_fails(f, 9000, 6, 1, "10.8.0.22");
+    put_ok(f, 9010, "10.8.0.22", "root");
+    r = analyze(f);
+    out = must_tmpfile();
+    CHECK_INT(alb_report_write_text(&r, out, false), ALB_OK);
+    alb_report_free(&r);
+    text = slurp(out);
+    CHECK(strstr(text, "10.8.0.22") != NULL);
+    free(text);
+}
 
 int main(void)
 {
-    static const struct {
-        const char *name;
-        void (*run)(void);
-    } tests[] = {
+    static const test_entry tests[] = {
         {"parser: failed logins", test_parse_failed},
         {"parser: accepted logins", test_parse_accepted},
         {"parser: ignored lines and garbage", test_parse_ignored},
         {"parser: timestamps", test_parse_time},
         {"parser: time formatting", test_format_time},
         {"parser: IP addresses", test_parse_addresses},
+        {"parser: IPv4-mapped addresses", test_parse_mapped},
+        {"parser: inferred year", test_parse_year},
         {"parser: username injection", test_parse_injection},
         {"parser: message repeated", test_parse_repeated},
         {"detector: threshold", test_threshold},
@@ -975,21 +1290,16 @@ int main(void)
         {"detector: evidence and usernames", test_evidence_and_users},
         {"analyzer: awkward streams", test_awkward_streams},
         {"analyzer: errors", test_errors},
+        {"networks: parsing", test_net_parse},
+        {"networks: matching", test_net_contains},
+        {"networks: allowlist files", test_allowlist_file},
+        {"networks: ignored logins", test_allowlist_applied},
+        {"files: a burst across a rotation", test_rotated_files},
+        {"files: year from the modification time", test_year_from_mtime},
         {"json: string escaping", test_json_string},
         {"json: report", test_report_json},
+        {"json: prefix, spray and slow findings", test_report_json_scopes},
+        {"text: report", test_report_text},
     };
-    const size_t total = sizeof tests / sizeof tests[0];
-    size_t failed = 0;
-
-    for (size_t i = 0; i < total; i++) {
-        unsigned before = failures;
-        tests[i].run();
-        bool ok = failures == before;
-        failed += !ok;
-        printf("%s  %s\n", ok ? "PASS" : "FAIL", tests[i].name);
-        fflush(stdout);
-    }
-    printf("\n%zu/%zu tests passed, %u checks, %u failed\n", total - failed,
-           total, checks, failures);
-    return failures ? EXIT_FAILURE : EXIT_SUCCESS;
+    return run_tests(tests, sizeof tests / sizeof tests[0]);
 }

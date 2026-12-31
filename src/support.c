@@ -193,3 +193,10 @@ void alb_map_free(alb_map *map)
     map->slots = NULL;
     map->cap = map->count = 0;
 }
+
+char *alb_copy_string(const char *s)
+{
+    size_t size = strlen(s) + 1;
+    char *copy = malloc(size);
+    return copy ? memcpy(copy, s, size) : NULL;
+}
